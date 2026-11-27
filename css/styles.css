@@ -517,3 +517,5 @@ body.on-hero .cursor.is-hover .cursor__ring { border-color: transparent; }
   .bk-pros, .bk-fields { grid-template-columns: 1fr; }
   .bk-summary .btn { width: 100%; justify-content: center; }
 }
+.bk-time.is-taken { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+.bk-time.is-taken:hover { border-color: var(--line); }

@@ -52,3 +52,14 @@ Sección «Reserva tu cita»: el visitante elige psicóloga (Pilar, Zulema, Carl
 - **Horarios:** están en `js/booking.js`, en `PROS`. Ahora todas tienen el mismo horario de ejemplo (lunes a viernes, 10–14 h y 16–20 h); hay que poner el real de cada una (`days`: 1 = lunes … 5 = viernes; `hours`: horas de inicio).
 - No es una agenda conectada: no bloquea huecos ya ocupados. Por eso se presenta como solicitud a confirmar.
 - Desde la ficha de cada psicóloga, «Reservar con ella» lleva a la reserva con ella ya elegida.
+
+## Hoja de reservas (Google Sheets)
+Las reservas pueden guardarse en una hoja de cálculo de Google (se abre y se descarga como Excel: Archivo → Descargar → Microsoft Excel). Cada reserva es una fila; la web lee la hoja y **bloquea las horas ya reservadas**. Si en la columna «Estado» se escribe «Cancelada», esa hora vuelve a quedar libre.
+
+Puesta en marcha (5 minutos, gratis):
+1. En Google Drive crea una hoja de cálculo nueva (por ejemplo «Reservas Espacio Actúa»).
+2. Menú **Extensiones → Apps Script**. Borra lo que haya y pega el contenido de `google-apps-script/reservas.gs`. Guarda.
+3. **Implementar → Nueva implementación →** tipo **Aplicación web**. «Ejecutar como»: **Yo**. «Quién tiene acceso»: **Cualquier usuario**. Pulsa Implementar y acepta los permisos (Google avisará de que la app no está verificada: «Configuración avanzada → Ir a…»; es tu propio script).
+4. Copia la **URL de la aplicación web** (termina en `/exec`) y pégala en `js/booking.js`, en `const SHEET_URL = '...'`.
+
+Con la hoja conectada, el aviso por email de cada reserva lo envía el propio script desde la cuenta de Google a `EMAIL` (al principio de `reservas.gs`). Sin hoja, las reservas siguen llegando por email con FormSubmit.

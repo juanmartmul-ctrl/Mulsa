@@ -8,6 +8,12 @@
   if (!form) return;
   const EMAIL = window.EA_CITA_EMAIL || 'juanmartmul@gmail.com';
 
+  /* Hoja de reservas (Google Sheets). Pega aquí la URL de la aplicación web de Apps Script
+     (termina en /exec). Ver google-apps-script/reservas.gs y el README.
+     Si está vacía, las reservas se envían solo por email (FormSubmit). */
+  const SHEET_URL = '';
+  const takenCache = {}; // nombre de la psicóloga → Set de «AAAA-MM-DD HH:MM» ocupadas
+
   /* Horario de cada psicóloga: CAMBIAR AQUÍ por el horario real.
      days: 1 = lunes … 5 = viernes, 6 = sábado.  hours: horas de inicio de sesión. */
   const DEFAULT = { days: [1, 2, 3, 4, 5], hours: ['10:00', '11:00', '12:00', '13:00', '16:00', '17:00', '18:00', '19:00'] };
@@ -51,9 +57,14 @@
   function renderTimes() {
     const pro = PROS[state.pro];
     timesBox.innerHTML = '';
+    const taken = takenCache[pro.name] || new Set();
     pro.hours.forEach((h) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'bk-time'; b.textContent = h;
+      if (taken.has(`${state.date} ${h}`)) {
+        b.disabled = true; b.classList.add('is-taken'); b.title = 'Ocupada';
+        b.setAttribute('aria-label', `${h}, ocupada`);
+      }
       b.addEventListener('click', () => {
         state.time = h;
         $$('.bk-time').forEach((x) => x.classList.toggle('is-on', x === b));
@@ -76,6 +87,26 @@
     timesBox.innerHTML = '<p class="bk-hint">Primero elige un día.</p>';
     renderDays();
     update();
+    loadTaken(key);
+  }
+  async function loadTaken(key) {
+    if (!SHEET_URL) return;
+    const pro = PROS[key];
+    try {
+      const res = await fetch(`${SHEET_URL}?action=ocupadas&pro=${encodeURIComponent(pro.name)}`);
+      const data = await res.json();
+      if (data && data.ok) {
+        takenCache[pro.name] = new Set(data.taken || []);
+        if (state.pro === key && state.date) {
+          if (state.time && takenCache[pro.name].has(`${state.date} ${state.time}`)) state.time = null;
+          renderTimes(); keepSelectedTime(); update();
+        }
+      }
+    } catch (e) { /* sin conexión: se muestran todas las horas */ }
+  }
+  function keepSelectedTime() {
+    if (!state.time) return;
+    $$('.bk-time').forEach((x) => x.classList.toggle('is-on', x.textContent === state.time));
   }
   function dateText() {
     if (!state.date) return '';
@@ -120,13 +151,37 @@
     const label = $('span', submit), original = label.textContent;
     submit.disabled = true; label.textContent = 'Enviando…';
     try {
-      const payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
-      if (f.get('email')) payload._replyto = f.get('email');
-      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error');
+      if (SHEET_URL) {
+        // text/plain evita la petición previa CORS; Apps Script lee el JSON igualmente
+        const res = await fetch(SHEET_URL, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            pro: pro.name, fecha: state.date, dia: dateText(), hora: state.time,
+            nombre: f.get('nombre'), telefono: f.get('telefono'), email: f.get('email') || '',
+            modalidad: f.get('modalidad'), motivo: f.get('motivo') || ''
+          })
+        });
+        const data = await res.json();
+        if (data.taken) {
+          // otra persona la reservó justo antes
+          (takenCache[pro.name] = takenCache[pro.name] || new Set()).add(`${state.date} ${state.time}`);
+          state.time = null; renderTimes(); update();
+          label.textContent = original;
+          note.textContent = 'Esa hora se acaba de reservar. Elige otra, por favor.';
+          note.classList.add('is-error');
+          return;
+        }
+        if (!data.ok) throw new Error(data.error || 'Error');
+        (takenCache[pro.name] = takenCache[pro.name] || new Set()).add(`${state.date} ${state.time}`);
+      } else {
+        const payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
+        if (f.get('email')) payload._replyto = f.get('email');
+        const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error');
+      }
       label.textContent = '¡Reserva solicitada!';
       note.textContent = `Gracias, ${f.get('nombre')}. Te llamaremos para confirmar tu cita con ${pro.name}.`;
       note.classList.add('is-ok');
