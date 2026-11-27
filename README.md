@@ -63,3 +63,6 @@ Puesta en marcha (5 minutos, gratis):
 4. Copia la **URL de la aplicación web** (termina en `/exec`) y pégala en `js/booking.js`, en `const SHEET_URL = '...'`.
 
 Con la hoja conectada, el aviso por email de cada reserva lo envía el propio script desde la cuenta de Google a `EMAIL` (al principio de `reservas.gs`). Sin hoja, las reservas siguen llegando por email con FormSubmit.
+
+## Recorrido guiado
+Un pequeño cerebro (`assets/img/cerebro-guia.png`) acompaña el scroll por un camino que se va dibujando en zigzag por los márgenes de cada sección (`js/journey.js`). Al final, en la sección de contacto, se convierte en el botón «Reserva tu cita» y lleva a la sección de reservas. En cualquier momento se puede pulsar el cerebro para ir a reservar. Solo se muestra en pantallas de más de 900 px (en móvil taparía el texto).

@@ -219,7 +219,7 @@
     }`;
 
   function createBlob(canvas, opts) {
-    opts = Object.assign({ radius: 1.35, dark: 0, offsetX: .55, offsetY: .05, mobileX: 0, scale: 1, mobileY: 1.25, mobileScale: .62, particles: true }, opts);
+    opts = Object.assign({ radius: 1.35, dark: 0, offsetX: .55, offsetY: .05, mobileX: 0, scale: 1, mobileY: 1.25, mobileScale: .62, particles: true, head: true }, opts);
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -264,11 +264,13 @@
       blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
       uniforms: { uTime: shared.uTime, cHead: { value: hex('#1E6FD9') }, cEdge: { value: hex('#9FD8FF') } }
     });
-    const head = new THREE.Mesh(buildHead(window.innerWidth < 700 ? 110 : 150), headMat);
-    head.renderOrder = 2;
-    brain.add(head);
+    if (opts.head) {
+      const head = new THREE.Mesh(buildHead(window.innerWidth < 700 ? 110 : 150), headMat);
+      head.renderOrder = 2;
+      brain.add(head);
+    }
     brain.scale.setScalar(opts.radius);
-    brain.position.y = .75 * opts.radius;   // centra el conjunto cabeza + cuello
+    if (opts.head) brain.position.y = .75 * opts.radius;   // centra el conjunto cabeza + cuello
 
     const pivot = new THREE.Group();
     pivot.add(brain);

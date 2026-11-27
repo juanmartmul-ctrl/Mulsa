@@ -428,6 +428,19 @@
     </div>
   </footer>
 
+  <!-- Recorrido guiado: el cerebro acompaña el scroll y al final lleva a reservar -->
+  <div class="journey" aria-hidden="true">
+    <svg class="journey__svg">
+      <defs><linearGradient id="journey-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A4C"/><stop offset="1" stop-color="#12A19A"/></linearGradient></defs>
+      <path class="journey__track"/>
+      <path class="journey__line"/>
+    </svg>
+    <a class="journey__orb" href="#reservas" tabindex="-1" data-cursor="Reservar">
+      <img src="assets/img/cerebro-guia.png" alt="">
+      <span class="journey__tip">Reserva tu cita →</span>
+    </a>
+  </div>
+
   <!-- Bio dialog -->
   <dialog class="bio" id="bio">
     <button class="bio__close" aria-label="Cerrar">×</button>
@@ -444,5 +457,6 @@
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/hero3d.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/booking.js"></script></body>
+  <script src="js/booking.js"></script>
+  <script src="js/journey.js"></script></body>
 </html>
