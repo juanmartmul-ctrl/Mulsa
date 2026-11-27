@@ -4,328 +4,261 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Espacio Actúa · Psicología y Nutrición en Zaragoza</title>
-  <meta name="description" content="Centro de psicología y nutrición en Zaragoza. Terapia individual, de pareja, infantil, altas capacidades, nutrición y realidad virtual. Más de 15 años acompañando a personas. Pide tu primera cita.">
-  <meta name="theme-color" content="#0E2B2A">
+  <meta name="description" content="Centro de psicología y nutrición en Zaragoza. Terapia para adultos, parejas, niños y adolescentes, altas capacidades y nutrición. Centro sanitario autorizado por la DGA. Pide tu primera cita en el 876 01 98 98.">
+  <meta name="theme-color" content="#F4F1EA">
   <meta property="og:title" content="Espacio Actúa · Psicología y Nutrición en Zaragoza">
-  <meta property="og:description" content="Un espacio para volver a ti. Terapia individual, de pareja, infantil, altas capacidades y nutrición.">
+  <meta property="og:description" content="Psicólogas en Zaragoza para adultos, parejas, niños y adolescentes.">
   <meta property="og:image" content="assets/img/sesion-1.jpg">
   <link rel="icon" href="assets/img/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     document.documentElement.classList.add('js');
-    // Seguridad: si algo falla, a los 6 s se quita la pantalla de carga y se ve la web
+    // Si algo falla, a los 6 s se quita la cortina y se ve la web igualmente
     setTimeout(function () {
-      var l = document.querySelector('.loader');
-      if (l) { l.remove(); document.body.classList.remove('is-loading'); document.documentElement.classList.add('failsafe'); }
+      var l = document.querySelector('.intro');
+      if (l) { l.remove(); document.documentElement.classList.add('failsafe'); }
     }, 6000);
   </script>
 </head>
-<body class="is-loading">
+<body>
 
-  <!-- ============ LOADER ============ -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <img src="assets/img/logo-icon.png" alt="" class="loader__icon">
-      <div class="loader__count"><span data-count>0</span>%</div>
-    </div>
-    <div class="loader__curtain"></div>
-  </div>
+  <div class="intro" aria-hidden="true"><span class="intro__bar"></span></div>
+  <div class="cursor" aria-hidden="true"></div>
 
-  <!-- ============ CURSOR ============ -->
-  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
-
-  <!-- ============ HEADER ============ -->
   <header class="header">
     <a href="#inicio" class="header__logo" aria-label="Espacio Actúa, inicio"><img src="assets/img/logo.png" alt="Espacio Actúa"></a>
     <nav class="nav" aria-label="Principal">
-      <a href="#servicios">Servicios</a>
+      <a href="#terapias">Terapias</a>
       <a href="#equipo">Equipo</a>
       <a href="#altas-capacidades">Altas capacidades</a>
-      <a href="#faq">Preguntas</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
-    <a href="#contacto" class="btn btn--small btn--dark magnetic" data-cursor="Cita"><span>Pide cita</span></a>
-    <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    <div class="header__right">
+      <a href="tel:+34876019898" class="header__tel">876 01 98 98</a>
+      <a href="#contacto" class="pill">Pedir cita</a>
+      <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </header>
 
   <div class="menu" aria-hidden="true">
     <nav>
-      <a href="#servicios">Servicios</a>
+      <a href="#terapias">Terapias</a>
       <a href="#equipo">Equipo</a>
       <a href="#altas-capacidades">Altas capacidades</a>
-      <a href="#claves">Cómo trabajamos</a>
-      <a href="#faq">Preguntas</a>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="menu__phone" href="tel:+34876019898">876 01 98 98</a>
+    <p><a href="tel:+34876019898">876 01 98 98</a><br><a href="mailto:info@espacioactua.com">info@espacioactua.com</a></p>
   </div>
 
   <main>
-    <!-- ============ HERO ============ -->
+    <!-- HERO -->
     <section class="hero" id="inicio">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
-      <div class="hero__fallback" aria-hidden="true"></div>
-      <div class="hero__content">
-        <p class="eyebrow hero__eyebrow"><span class="dot"></span> Centro de psicología y nutrición · Zaragoza</p>
+      <img class="hero__static" src="assets/img/logo-icon.png" alt="" aria-hidden="true">
+      <div class="hero__text">
         <h1 class="hero__title">
-          <span class="line"><span>Un espacio</span></span>
-          <span class="line"><span>para <em>volver</em></span></span>
-          <span class="line"><span>a ti.</span></span>
+          <span class="ln"><span>Psicología</span></span>
+          <span class="ln"><span>y nutrición</span></span>
+          <span class="ln"><span>en <i>Zaragoza</i></span></span>
         </h1>
-        <div class="hero__bottom">
-          <p class="hero__lead">Te ayudamos a soltar lo que frena tu avance para que la calma, la confianza y la alegría vuelvan a ocupar su sitio.</p>
-          <div class="hero__ctas">
-            <a href="#contacto" class="btn btn--primary magnetic" data-cursor="Cita"><span>Solicitar primera cita</span><i class="btn__arrow">→</i></a>
-            <a href="tel:+34876019898" class="btn btn--ghost magnetic"><span>876 01 98 98</span></a>
-          </div>
+        <p class="hero__sub">Para adultos, parejas, niños y adolescentes. Te escuchamos sin prisas y buscamos contigo la forma de que vuelvas a estar bien.</p>
+        <div class="hero__actions">
+          <a href="#contacto" class="btn">Pedir primera cita</a>
+          <a href="tel:+34876019898" class="link">o llama al 876 01 98 98</a>
         </div>
       </div>
-      <div class="hero__scroll" aria-hidden="true"><span>Desliza</span><i></i></div>
+      <ul class="hero__facts">
+        <li><b>+15 años</b> acompañando a familias de Zaragoza</li>
+        <li><b>Centro sanitario</b> autorizado por la DGA</li>
+        <li><b>Tarifas económicas</b> y bonos de sesiones</li>
+      </ul>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <section class="marquee" aria-label="Especialidades">
-      <div class="marquee__track">
-        <span>Ansiedad</span><b>✦</b><span>Depresión</span><b>✦</b><span>Terapia de pareja</span><b>✦</b><span>Infancia y adolescencia</span><b>✦</b><span>Altas capacidades</span><b>✦</b><span>Alta sensibilidad</span><b>✦</b><span>Nutrición</span><b>✦</b><span>Realidad virtual</span><b>✦</b>
-      </div>
+    <!-- INTRO -->
+    <section class="about">
+      <div class="about__label">Espacio Actúa</div>
+      <p class="about__text reveal-lines">Las prisas, las inseguridades y los miedos van dejando poso. Aquí trabajamos contigo para quitar de en medio lo que no te deja avanzar, a tu ritmo y sin juicios.</p>
+      <figure class="about__fig">
+        <div class="about__img"><img src="assets/img/sesion-1.jpg" alt="Sesión en la consulta de Espacio Actúa" loading="lazy"></div>
+      </figure>
+      <p class="about__side">Somos un equipo pequeño de psicólogas clínicas. Cada persona llega con una historia distinta, así que ninguna terapia es igual a otra.</p>
     </section>
 
-    <!-- ============ MANIFIESTO ============ -->
-    <section class="manifesto">
-      <p class="eyebrow">Bienvenidos a Espacio Actúa</p>
-      <p class="manifesto__text split-words">Las prisas del día a día, las inseguridades y los miedos son, en gran medida, la causa de nuestro malestar. Aquí aprendes a soltar lo que te frena para que la felicidad vuelva a ser la emoción que más se oye en tu vida.</p>
-      <div class="manifesto__media">
-        <div class="reveal-img"><img src="assets/img/sesion-1.jpg" alt="Sesión de terapia en Espacio Actúa" loading="lazy"></div>
-      </div>
+    <!-- TERAPIAS -->
+    <section class="therapies" id="terapias">
+      <header class="sec-head">
+        <span class="sec-head__n">01</span>
+        <h2>Terapias</h2>
+        <p>Toca cada una para ver más.</p>
+      </header>
+      <ol class="t-list">
+        <li class="t-item" style="--c:#12A19A">
+          <button class="t-row" aria-expanded="false"><span class="t-name">Terapia individual</span><span class="t-tags">Ansiedad · Estrés · Depresión · Autoestima</span><span class="t-plus"></span></button>
+          <div class="t-body"><p>Si tienes ansiedad, estrés o sientes que has perdido el rumbo y quieres recuperarlo. Trabajamos sobre lo que te pasa hoy y te damos herramientas para el día a día.</p></div>
+        </li>
+        <li class="t-item" style="--c:#E0074B">
+          <button class="t-row" aria-expanded="false"><span class="t-name">Terapia de pareja</span><span class="t-tags">Comunicación · Confianza · Crisis</span><span class="t-plus"></span></button>
+          <div class="t-body"><p>La rutina, la falta de confianza o el estrés desgastan a cualquier pareja. Si algo se ha roto entre vosotros, os ayudamos a encontrar los pedacitos que pueden volver a uniros.</p></div>
+        </li>
+        <li class="t-item" style="--c:#EC800B">
+          <button class="t-row" aria-expanded="false"><span class="t-name">Niños y adolescentes</span><span class="t-tags">Emociones · Conducta · Familia</span><span class="t-plus"></span></button>
+          <div class="t-body"><p>Las emociones de los niños suelen ser las grandes olvidadas. Trabajamos su bienestar emocional y social, siempre de la mano de la familia y, si hace falta, del colegio.</p></div>
+        </li>
+        <li class="t-item" style="--c:#94C11F">
+          <button class="t-row" aria-expanded="false"><span class="t-name">Nutrición</span><span class="t-tags">Hábitos · Alimentación</span><span class="t-plus"></span></button>
+          <div class="t-body"><p>Para quien quiere cuidarse y aprender a comer bien sin dietas milagro: qué tener en cuenta, cómo organizarse y cómo mantenerlo en el tiempo.</p></div>
+        </li>
+        <li class="t-item" style="--c:#FDCE17">
+          <button class="t-row" aria-expanded="false"><span class="t-name">Talleres</span><span class="t-tags">Crianza · Educación emocional</span><span class="t-plus"></span></button>
+          <div class="t-body"><p>Para niños y para adultos: rabietas, sueño, maternidad y crianza, inteligencia emocional… Anunciamos las fechas de cada taller con antelación.</p></div>
+        </li>
+        <li class="t-item" style="--c:#12A19A">
+          <button class="t-row" aria-expanded="false"><span class="t-name">Realidad virtual</span><span class="t-tags">Fobias</span><span class="t-plus"></span></button>
+          <div class="t-body"><p>Si lo prefieres, combinamos la terapia de siempre con realidad virtual. Funciona especialmente bien con las fobias: te expones a lo que temes en un entorno seguro.</p></div>
+        </li>
+      </ol>
     </section>
 
-    <!-- ============ SERVICIOS (scroll horizontal) ============ -->
-    <section class="services" id="servicios">
-      <div class="services__pin">
-        <div class="services__head">
-          <p class="eyebrow">¿Qué podemos ofrecerte?</p>
-          <h2 class="h2">Terapias pensadas<br>para <em>cada persona</em></h2>
-          <p class="services__hint" aria-hidden="true">Sigue bajando →</p>
-        </div>
-        <div class="services__track">
-          <article class="card tilt" style="--c1:#12A19A;--c2:#94C11F">
-            <div class="card__orb"></div>
-            <span class="card__num">01</span>
-            <h3>Terapia individual</h3>
-            <p>Si tienes ansiedad, estrés o sientes que has perdido tu camino y quieres recuperarlo, aquí empezamos juntos.</p>
-            <ul class="card__tags"><li>Ansiedad</li><li>Estrés</li><li>Depresión</li></ul>
-          </article>
-          <article class="card tilt" style="--c1:#E0074B;--c2:#EC800B">
-            <div class="card__orb"></div>
-            <span class="card__num">02</span>
-            <h3>Terapia de pareja</h3>
-            <p>La rutina, la falta de confianza o el estrés desgastan. Si algo se ha «roto», os ayudamos a encontrar los pedacitos que vuelven a uniros.</p>
-            <ul class="card__tags"><li>Comunicación</li><li>Confianza</li><li>Crisis</li></ul>
-          </article>
-          <article class="card tilt" style="--c1:#FDCE17;--c2:#94C11F">
-            <div class="card__orb"></div>
-            <span class="card__num">03</span>
-            <h3>Terapia infantil y adolescente</h3>
-            <p>Las emociones de los niños son las grandes olvidadas. Potenciamos su bienestar emocional y social, de la mano de la familia.</p>
-            <ul class="card__tags"><li>Conducta</li><li>Emociones</li><li>Familias</li></ul>
-          </article>
-          <article class="card tilt" style="--c1:#94C11F;--c2:#12A19A">
-            <div class="card__orb"></div>
-            <span class="card__num">04</span>
-            <h3>Nutrición</h3>
-            <p>Aprende a cuidarte y a mantener una alimentación adecuada, sabiendo qué tener en cuenta en cada comida.</p>
-            <ul class="card__tags"><li>Hábitos</li><li>Alimentación</li><li>Bienestar</li></ul>
-          </article>
-          <article class="card tilt" style="--c1:#EC800B;--c2:#FDCE17">
-            <div class="card__orb"></div>
-            <span class="card__num">05</span>
-            <h3>Talleres</h3>
-            <p>Para niños y adultos: educación emocional, rabietas, sueño, maternidad y crianza. Te mantenemos informad@.</p>
-            <ul class="card__tags"><li>Crianza</li><li>Educación emocional</li></ul>
-          </article>
-          <article class="card tilt" style="--c1:#12A19A;--c2:#E0074B">
-            <div class="card__orb"></div>
-            <span class="card__num">06</span>
-            <h3>Realidad virtual</h3>
-            <p>Combinamos la terapia tradicional con realidad virtual, especialmente eficaz en el tratamiento de fobias.</p>
-            <ul class="card__tags"><li>Fobias</li><li>Exposición segura</li></ul>
-          </article>
-        </div>
-      </div>
+    <!-- FOTO -->
+    <section class="band">
+      <div class="band__img"><img src="assets/img/sesion-2.jpg" alt="" loading="lazy"></div>
+      <p class="band__cap">«Cada paciente es diferente. Por eso no puede haber dos terapias iguales.»</p>
     </section>
 
-    <!-- ============ CIFRAS ============ -->
-    <section class="stats">
-      <div class="stat"><span class="stat__num" data-to="15">0</span><span class="stat__plus">+</span><p>años de experiencia</p></div>
-      <div class="stat"><span class="stat__num" data-to="4">0</span><p>psicólogas clínicas</p></div>
-      <div class="stat"><span class="stat__num" data-to="6">0</span><p>especialidades</p></div>
-      <div class="stat"><span class="stat__num stat__num--text">DGA</span><p>centro sanitario autorizado</p></div>
-    </section>
-
-    <!-- ============ ALTAS CAPACIDADES ============ -->
+    <!-- ALTAS CAPACIDADES -->
     <section class="ac" id="altas-capacidades">
-      <div class="ac__visual">
-        <div class="ac__blob"></div>
-        <img src="assets/img/cerebro.png" alt="Ilustración de una mente llena de ideas" class="ac__img" loading="lazy">
-      </div>
-      <div class="ac__text">
-        <p class="eyebrow">Especialidad</p>
-        <h2 class="h2">Altas <em>capacidades</em></h2>
-        <p class="lead">Las personas con altas capacidades sienten, piensan y ven las cosas de otra manera. Y aunque parezca una ventaja, muchas encuentran piedras en el camino que les bloquean.</p>
-        <p>Evaluamos las altas capacidades intelectuales no solo con tests de inteligencia, también con pruebas de personalidad y creatividad, y acompañamos las dificultades emocionales asociadas, sobre todo en niños y niñas. También trabajamos con personas con alta sensibilidad (PAS).</p>
-        <ul class="ac__list">
-          <li><span>Talento simple</span></li>
-          <li><span>Talento complejo</span></li>
-          <li><span>Sobredotación</span></li>
-        </ul>
-        <p class="ac__note">Colaboramos con la Asociación Aragonesa de Altas Capacidades Intelectuales <em>Sin Límites</em>.</p>
+      <header class="sec-head">
+        <span class="sec-head__n">02</span>
+        <h2>Altas capacidades</h2>
+      </header>
+      <div class="ac__grid">
+        <p class="ac__big">Sienten, piensan y ven las cosas de otra manera. Y eso, aunque no lo parezca, a veces pesa.</p>
+        <div class="ac__col">
+          <p>Evaluamos las altas capacidades intelectuales en niños, adolescentes y adultos. No nos quedamos en el cociente intelectual: también valoramos personalidad y creatividad para distinguir entre talento simple, talento complejo y sobredotación.</p>
+          <p>Después acompañamos las dificultades que suelen venir con ellas, como la frustración, el encaje en clase o la gestión emocional, y trabajamos también con personas con alta sensibilidad (PAS).</p>
+          <p class="ac__note">Colaboramos con la Asociación Aragonesa de Altas Capacidades Intelectuales <i>Sin Límites</i>.</p>
+        </div>
+        <img class="ac__img" src="assets/img/cerebro.png" alt="" loading="lazy">
       </div>
     </section>
 
-    <!-- ============ EQUIPO ============ -->
+    <!-- EQUIPO -->
     <section class="team" id="equipo">
-      <div class="team__head">
-        <p class="eyebrow">Nuestro equipo</p>
-        <h2 class="h2">Personas que <em>escuchan</em></h2>
-        <p class="lead">Un equipo de psicólogas clínicas con formación y trayectorias distintas, y una misma forma de trabajar: cercana, empática y a tu medida.</p>
-      </div>
+      <header class="sec-head">
+        <span class="sec-head__n">03</span>
+        <h2>Quiénes somos</h2>
+        <p>Cuatro psicólogas clínicas. Pulsa en cada una para conocerla.</p>
+      </header>
       <div class="team__grid">
-        <button class="member tilt" data-member="pilar" data-cursor="Leer">
-          <div class="member__img"><img src="assets/img/pilar.jpg" alt="Pilar Giménez" loading="lazy"></div>
-          <div class="member__info"><h3>Pilar Giménez</h3><p>Adultos, pareja y altas capacidades</p></div>
+        <button class="member" data-member="pilar">
+          <span class="member__img"><img src="assets/img/pilar.jpg" alt="Pilar Giménez" loading="lazy"></span>
+          <span class="member__name">Pilar Giménez</span>
+          <span class="member__role">Adultos, pareja y altas capacidades</span>
         </button>
-        <button class="member tilt" data-member="zulema" data-cursor="Leer">
-          <div class="member__img"><img src="assets/img/zulema.jpg" alt="Zulema Camarena" loading="lazy"></div>
-          <div class="member__info"><h3>Zulema Camarena</h3><p>Crecimiento personal y bienestar emocional</p></div>
+        <button class="member" data-member="zulema">
+          <span class="member__img"><img src="assets/img/zulema.jpg" alt="Zulema Camarena" loading="lazy"></span>
+          <span class="member__name">Zulema Camarena</span>
+          <span class="member__role">Adultos y crecimiento personal</span>
         </button>
-        <button class="member tilt" data-member="carlota" data-cursor="Leer">
-          <div class="member__img"><img src="assets/img/carlota.jpg" alt="Carlota Flores" loading="lazy"></div>
-          <div class="member__info"><h3>Carlota Flores</h3><p>Niños, adolescentes y familias</p></div>
+        <button class="member" data-member="carlota">
+          <span class="member__img"><img src="assets/img/carlota.jpg" alt="Carlota Flores" loading="lazy"></span>
+          <span class="member__name">Carlota Flores</span>
+          <span class="member__role">Niños, adolescentes y familias</span>
         </button>
-        <button class="member tilt" data-member="estefania" data-cursor="Leer">
-          <div class="member__img"><img src="assets/img/estefania.jpg" alt="Estefanía Celdrán" loading="lazy"></div>
-          <div class="member__info"><h3>Estefanía Celdrán</h3><p>Jóvenes y terapia conductual</p></div>
+        <button class="member" data-member="estefania">
+          <span class="member__img"><img src="assets/img/estefania.jpg" alt="Estefanía Celdrán" loading="lazy"></span>
+          <span class="member__name">Estefanía Celdrán</span>
+          <span class="member__role">Jóvenes y terapia conductual</span>
         </button>
       </div>
     </section>
 
-    <!-- ============ IMAGEN PARALLAX ============ -->
-    <section class="parallax">
-      <div class="parallax__img"><img src="assets/img/sesion-2.jpg" alt="" loading="lazy"></div>
-      <blockquote class="parallax__quote">
-        <p>«Cada persona es única. Por eso, no puede haber dos terapias iguales.»</p>
-      </blockquote>
+    <!-- CÓMO TRABAJAMOS -->
+    <section class="how" id="como-trabajamos">
+      <header class="sec-head">
+        <span class="sec-head__n">04</span>
+        <h2>Cómo trabajamos</h2>
+      </header>
+      <div class="how__grid">
+        <div class="how__item"><span>1</span><h3>A tu medida</h3><p>Elegimos la terapia según tu situación, no al revés.</p></div>
+        <div class="how__item"><span>2</span><h3>Compromiso</h3><p>Por las dos partes. Sin eso, no funciona.</p></div>
+        <div class="how__item"><span>3</span><h3>Respeto</h3><p>Lo que cuentas aquí es tuyo y se trata con cuidado.</p></div>
+        <div class="how__item"><span>4</span><h3>Continuidad</h3><p>Dejarlo antes de tiempo es la causa más común de recaídas. Te acompañamos hasta el final.</p></div>
+      </div>
+      <p class="how__legal">Centro autorizado por la D.G.A. para el ejercicio de la psicología sanitaria · Nº de registro 5024055 / 1408448848</p>
     </section>
 
-    <!-- ============ 4 CLAVES (cartas apiladas) ============ -->
-    <section class="keys" id="claves">
-      <div class="keys__head">
-        <p class="eyebrow">Cómo trabajamos</p>
-        <h2 class="h2">Las 4 claves de<br>una <em>buena terapia</em></h2>
-      </div>
-      <div class="keys__stack">
-        <article class="key" style="--bg:#12A19A">
-          <span class="key__num">01</span>
-          <div><h3>Elección adecuada</h3><p>Elegimos la terapia adecuada para ti, personalizada según tus circunstancias. Cada paciente es diferente.</p></div>
-        </article>
-        <article class="key" style="--bg:#94C11F">
-          <span class="key__num">02</span>
-          <div><h3>Compromiso</h3><p>Profesional y paciente, comprometidos durante todo el proceso. Sin compromiso por ambas partes no hay éxito.</p></div>
-        </article>
-        <article class="key" style="--bg:#EC800B">
-          <span class="key__num">03</span>
-          <div><h3>Respeto</h3><p>Siempre esencial, y más cuando hablamos de lo íntimo y personal. Un respeto que va en los dos sentidos.</p></div>
-        </article>
-        <article class="key" style="--bg:#E0074B">
-          <span class="key__num">04</span>
-          <div><h3>Continuidad</h3><p>No abandonar la terapia antes de tiempo es clave para evitar recaídas. Te acompañamos hasta el final.</p></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ POR QUÉ ============ -->
-    <section class="why">
-      <h2 class="h2 why__title">Por qué <em>escogernos</em></h2>
-      <div class="why__grid">
-        <div class="why__item"><span class="why__icon">◎</span><h3>Cercanía y personalización</h3><p>Te escuchamos y trabajamos contigo de forma personalizada, porque cada persona es única.</p></div>
-        <div class="why__item"><span class="why__icon">✚</span><h3>Centro autorizado por la DGA</h3><p>Centro sanitario autorizado para el ejercicio de la psicología sanitaria. Nº de registro 5024055 / 1408448848.</p></div>
-        <div class="why__item"><span class="why__icon">€</span><h3>Tarifas accesibles</h3><p>Precios económicos y bonos de sesiones para que el dinero no sea un freno para cuidar de ti.</p></div>
-      </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="faq" id="faq">
-      <div class="faq__head">
-        <p class="eyebrow">Preguntas frecuentes</p>
-        <h2 class="h2">¿Tienes <em>dudas</em>?</h2>
-        <p class="lead">Es normal. Aquí respondemos a las preguntas que más nos hacéis antes de dar el primer paso.</p>
-      </div>
+    <!-- PREGUNTAS -->
+    <section class="faq" id="preguntas">
+      <header class="sec-head">
+        <span class="sec-head__n">05</span>
+        <h2>Preguntas</h2>
+        <p>Las que más nos hacéis antes de venir.</p>
+      </header>
       <div class="faq__list">
-        <details class="faq__item"><summary>¿Cuándo debo ir al psicólogo?<i></i></summary><div class="faq__body"><p>No hace falta tener un problema muy grande. Si conocemos nuestras debilidades y puntos fuertes, gestionamos mejor nuestras emociones y evitamos llegar a saturarnos en determinadas situaciones.</p></div></details>
-        <details class="faq__item"><summary>¿Cómo sé cuál es el profesional adecuado?<i></i></summary><div class="faq__body"><p>Primero, comprueba que esté inscrito en el Colegio Oficial de Psicólogos (COPPA). Después revisa su experiencia para asegurarte de que trabaja la especialidad que buscas. Su forma de expresarse te dirá mucho sobre si habrá buen <em>feeling</em>.</p></div></details>
-        <details class="faq__item"><summary>¿Qué cuento en la primera consulta?<i></i></summary><div class="faq__body"><p>Básicamente, el motivo por el que nos has contactado. Dar toda la información es clave para poder ayudarte. Sabemos que no es fácil abrirse a alguien nuevo: iremos a tu ritmo.</p></div></details>
-        <details class="faq__item"><summary>¿Qué diferencia hay entre psicólogo y psiquiatra?<i></i></summary><div class="faq__body"><p>El psiquiatra es médico y puede recetar medicación; el psicólogo realiza terapia psicológica. En casos como la ansiedad o la depresión, la combinación de ambos suele ser muy positiva.</p></div></details>
-        <details class="faq__item"><summary>¿Cada cuánto tengo que ir a consulta?<i></i></summary><div class="faq__body"><p>Lo decides tú. Lo habitual es empezar con una sesión semanal e ir espaciándolas conforme la terapia avanza.</p></div></details>
-        <details class="faq__item"><summary>¿Cuánto dura una terapia?<i></i></summary><div class="faq__body"><p>Depende de cada situación y de la implicación de paciente y profesional. Te damos nuestra palabra de que nuestra implicación será máxima y la duración, la justa para lo que necesitas.</p></div></details>
+        <details><summary>¿Cuándo debo ir al psicólogo?</summary><p>No hace falta tener un problema muy grande. Conocer tus puntos débiles y fuertes te ayuda a gestionar mejor las emociones antes de llegar a saturarte.</p></details>
+        <details><summary>¿Cómo sé si un profesional es el adecuado?</summary><p>Comprueba que esté colegiado en el COPPA y que tenga experiencia en lo que buscas. La forma en que se expresa también te dirá mucho de si vais a entenderos.</p></details>
+        <details><summary>¿Qué cuento en la primera consulta?</summary><p>Básicamente por qué has venido. Cuanta más información, mejor podremos ayudarte. Sabemos que no es fácil abrirse a alguien nuevo, así que vamos a tu ritmo.</p></details>
+        <details><summary>¿En qué se diferencia un psicólogo de un psiquiatra?</summary><p>El psiquiatra es médico y puede recetar medicación. El psicólogo hace terapia psicológica. En ansiedad o depresión, combinar ambos suele dar buenos resultados.</p></details>
+        <details><summary>¿Cada cuánto tengo que venir?</summary><p>Lo decides tú. Lo habitual es empezar con una sesión a la semana e ir espaciándolas según avanzas.</p></details>
+        <details><summary>¿Cuánto dura una terapia?</summary><p>Depende de cada caso y de la implicación de ambas partes. Te damos nuestra palabra de que la duración será la justa para lo que necesitas.</p></details>
       </div>
     </section>
 
-    <!-- ============ CONTACTO ============ -->
+    <!-- CONTACTO -->
     <section class="contact" id="contacto">
       <canvas class="contact__canvas" aria-hidden="true"></canvas>
       <div class="contact__inner">
-        <p class="eyebrow eyebrow--light">Da el primer paso</p>
-        <h2 class="contact__title"><span class="line"><span>Hablemos.</span></span><span class="line"><span><em>Estamos aquí.</em></span></span></h2>
-        <div class="contact__grid">
-          <a class="contact__card magnetic" href="tel:+34876019898" data-cursor="Llamar"><small>Centro</small><strong>876 01 98 98</strong></a>
-          <a class="contact__card magnetic" href="tel:+34619553134" data-cursor="Llamar"><small>Móvil</small><strong>619 55 31 34</strong></a>
-          <a class="contact__card magnetic" href="mailto:info@espacioactua.com?subject=Solicitud%20de%20primera%20cita" data-cursor="Escribir"><small>Email</small><strong>info@espacioactua.com</strong></a>
-        </div>
-        <form class="form" id="cita-form">
-          <div class="form__row">
-            <label><span>Nombre</span><input name="nombre" required autocomplete="name"></label>
-            <label><span>Teléfono</span><input name="telefono" type="tel" required autocomplete="tel"></label>
+        <h2 class="contact__title">Pide tu<br>primera cita</h2>
+        <div class="contact__cols">
+          <div class="contact__data">
+            <a href="tel:+34876019898" class="contact__phone">876 01 98 98</a>
+            <a href="tel:+34619553134">Móvil 619 55 31 34</a>
+            <a href="mailto:info@espacioactua.com">info@espacioactua.com</a>
+            <p>Zaragoza</p>
           </div>
-          <label><span>¿En qué podemos ayudarte?</span>
-            <select name="servicio">
-              <option>Terapia individual</option><option>Terapia de pareja</option><option>Terapia infantil / adolescente</option><option>Altas capacidades</option><option>Nutrición</option><option>Talleres</option><option>Realidad virtual</option><option>No lo tengo claro</option>
-            </select>
-          </label>
-          <label><span>Mensaje (opcional)</span><textarea name="mensaje" rows="3"></textarea></label>
-          <button class="btn btn--primary btn--light magnetic" type="submit" data-cursor="Enviar"><span>Solicitar primera cita</span><i class="btn__arrow">→</i></button>
-          <p class="form__legal">Al enviar, se abrirá tu correo con la solicitud preparada. Tus datos solo se usarán para responderte.</p>
-        </form>
+          <form class="form" id="cita-form">
+            <label>Nombre<input name="nombre" required autocomplete="name"></label>
+            <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+            <label>Motivo
+              <select name="servicio">
+                <option>Terapia individual</option><option>Terapia de pareja</option><option>Niños y adolescentes</option><option>Altas capacidades</option><option>Nutrición</option><option>Talleres</option><option>Realidad virtual</option><option>No lo sé todavía</option>
+              </select>
+            </label>
+            <label>Mensaje <small>(opcional)</small><textarea name="mensaje" rows="2"></textarea></label>
+            <button class="btn btn--light" type="submit">Enviar solicitud</button>
+            <p class="form__note">Se abrirá tu correo con el mensaje ya escrito. Te contestamos lo antes posible.</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer__big" aria-hidden="true">Espacio Actúa</div>
-    <div class="footer__row">
-      <img src="assets/img/logo.png" alt="Espacio Actúa" class="footer__logo">
-      <p>Psicología y Nutrición en Zaragoza<br>Centro sanitario autorizado por la D.G.A.</p>
-      <nav class="footer__links"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></nav>
-      <p class="footer__copy">© <span data-year></span> Espacio Actúa</p>
-    </div>
+    <img src="assets/img/logo.png" alt="Espacio Actúa" class="footer__logo">
+    <p>Psicología y Nutrición en Zaragoza</p>
+    <nav><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></nav>
+    <p>© <span data-year></span></p>
   </footer>
 
-  <!-- Bio dialog -->
   <dialog class="bio" id="bio">
-    <button class="bio__close" aria-label="Cerrar">×</button>
+    <button class="bio__close" aria-label="Cerrar">Cerrar</button>
     <div class="bio__img"><img alt=""></div>
-    <div class="bio__text"><p class="eyebrow">Psicóloga clínica</p><h3></h3><div class="bio__body"></div><a href="#contacto" class="btn btn--primary bio__cta"><span>Pedir cita</span><i class="btn__arrow">→</i></a></div>
+    <div class="bio__text"><h3></h3><p class="bio__role">Psicóloga clínica</p><div class="bio__body"></div><a href="#contacto" class="btn bio__cta">Pedir cita con ella</a></div>
   </dialog>
 
-  <!-- Barra de cita fija en móvil -->
-  <a href="tel:+34876019898" class="mobile-cta"><span>Llamar · 876 01 98 98</span></a>
+  <a href="tel:+34876019898" class="call">Llamar</a>
 
   <script src="js/vendor/three.min.js"></script>
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
-  <script src="js/hero3d.js"></script>
+  <script src="js/logo3d.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
