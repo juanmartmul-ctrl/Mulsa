@@ -96,9 +96,21 @@
 
   /* ---------- 3D ---------- */
   let hero3d = null;
+  // En móvil el lienzo 3D ocupa solo el hueco libre encima del texto,
+  // así la forma nunca tapa el titular, sea cual sea la altura de la pantalla.
+  const fitHeroCanvas = () => {
+    const hero = $('.hero'), eb = $('.hero__eyebrow');
+    if (!hero || !eb) return;
+    // offsetTop no incluye las transformaciones de las animaciones
+    const free = eb.offsetParent.offsetTop + eb.offsetTop - 12;
+    hero.style.setProperty('--free', Math.max(free, 120) + 'px');
+  };
+  fitHeroCanvas();
+  window.addEventListener('resize', fitHeroCanvas);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroCanvas(); window.dispatchEvent(new Event('resize')); });
   const webgl = window.THREE && window.EA3D && EA3D.supportsWebGL();
   if (webgl) {
-    hero3d = EA3D.createBlob($('.hero__canvas'), { offsetX: .45, radius: 1.25, scale: .86, mobileX: .4, mobileY: 1.3, mobileScale: .46 });
+    hero3d = EA3D.createBlob($('.hero__canvas'), { offsetX: .45, radius: 1.25, scale: .86, mobileX: 0, mobileY: -.05, mobileScale: .8 });
     EA3D.createBlob($('.contact__canvas'), { dark: 1, offsetX: .6, offsetY: -.2, radius: 1.5, mobileY: -1.6, mobileScale: .7 });
   }
   if (!hero3d) document.documentElement.classList.add('no-webgl');

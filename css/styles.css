@@ -378,7 +378,8 @@ body::after {
 @media (max-width: 900px) {
   .nav, .header > .btn { display: none; }
   .burger { display: block; }
-  .hero { padding-bottom: 40px; }
+  .hero { padding-top: 230px; padding-bottom: 40px; }
+  .hero__canvas { height: var(--free, 50%); }
   .hero__scroll { display: none; }
   .services__pin { flex-direction: column; align-items: stretch; padding: 100px var(--gutter) 40px; gap: 40px; min-height: 0; overflow: visible; }
   .services__head { flex: none; }
