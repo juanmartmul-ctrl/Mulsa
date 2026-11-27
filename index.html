@@ -14,6 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Seguridad: si algo falla, a los 6 s se quita la pantalla de carga y se ve la web
+    setTimeout(function () {
+      var l = document.querySelector('.loader');
+      if (l) { l.remove(); document.body.classList.remove('is-loading'); document.documentElement.classList.add('failsafe'); }
+    }, 6000);
+  </script>
 </head>
 <body class="is-loading">
 
@@ -313,10 +321,10 @@
   <!-- Barra de cita fija en móvil -->
   <a href="tel:+34876019898" class="mobile-cta"><span>Llamar · 876 01 98 98</span></a>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
   <script src="js/hero3d.js"></script>
   <script src="js/main.js"></script>
 </body>
