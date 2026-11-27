@@ -64,12 +64,9 @@ Puesta en marcha (5 minutos, gratis):
 
 Con la hoja conectada, el aviso por email de cada reserva lo envía el propio script desde la cuenta de Google a `EMAIL` (al principio de `reservas.gs`). Sin hoja, las reservas siguen llegando por email con FormSubmit.
 
-## Recorrido guiado
-Un pequeño cerebro (`assets/img/cerebro-guia.png`) acompaña el scroll por un camino que se va dibujando en zigzag por los márgenes de cada sección (`js/journey.js`). Al final, en la sección de contacto, se convierte en el botón «Reserva tu cita» y lleva a la sección de reservas. En cualquier momento se puede pulsar el cerebro para ir a reservar. Solo se muestra en pantallas de más de 900 px (en móvil taparía el texto).
-
 ## Aviso legal, privacidad y cookies
 
 - Los tres textos están en `index.html` como ventanas (`#aviso-legal`, `#privacidad`, `#cookies`) y se abren desde el pie o con esas direcciones (p. ej. `espacioactua.com/#privacidad`). La lógica está en `js/legal.js`.
-- Titular tomado del aviso legal actual: M.ª Pilar Giménez Sorribas, NIF 17761566T. **Revisar con el centro** (domicilio nº 26 o 28, plazos de conservación) antes de publicar.
+- Los tres textos están copiados tal cual de espacioactua.com (aviso legal, política de privacidad y política de cookies).
 - Aviso de cookies: el mapa de Google solo se carga si el visitante acepta. La elección se guarda en el navegador (`ea-cookies`) y se puede cambiar con «Configurar cookies» en el pie.
 - Los formularios de reserva y de primera cita exigen marcar la casilla de privacidad.

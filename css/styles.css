@@ -527,26 +527,6 @@ body.on-hero .cursor.is-hover .cursor__ring { border-color: transparent; }
 .bk-time.is-taken { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
 .bk-time.is-taken:hover { border-color: var(--line); }
 
-/* ---------- Recorrido guiado ---------- */
-.journey { position: absolute; top: 0; left: 0; width: 100%; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .6s; }
-.journey.is-visible { opacity: 1; }
-.journey__svg { position: absolute; top: 0; left: 0; overflow: visible; }
-.journey__track { fill: none; stroke: rgba(18,161,154,.35); stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
-.journey__line { fill: none; stroke: url(#journey-grad); stroke-width: 3; stroke-linecap: round; }
-.journey__orb { position: absolute; top: 0; left: 0; width: 66px; height: 66px; display: block; pointer-events: auto; will-change: transform;
-  filter: drop-shadow(0 0 14px rgba(255,120,60,.55)) drop-shadow(0 8px 16px rgba(14,43,42,.25)); transition: width .5s var(--ease), height .5s var(--ease); }
-.journey__orb img { width: 100%; height: 100%; object-fit: contain; animation: orbSway 6s ease-in-out infinite; }
-@keyframes orbSway { 50% { transform: rotate(-8deg) scale(1.06); } }
-.journey__tip { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%) scale(.9); white-space: nowrap; padding: 10px 16px; border-radius: 999px;
-  background: var(--ink); color: var(--paper); font-weight: 700; font-size: 14px; opacity: 0; transition: opacity .4s, transform .4s var(--ease); pointer-events: none; }
-.journey__orb.on-left .journey__tip { right: auto; left: calc(100% + 12px); }
-.journey__orb:hover .journey__tip { opacity: 1; transform: translateY(-50%) scale(1); }
-.journey__orb.is-end { width: 110px; height: 110px; }
-.journey__orb.is-end .journey__tip { opacity: 1; transform: translateY(-50%) scale(1); background: var(--lime); color: var(--ink); font-size: 16px; padding: 14px 22px; }
-.journey__orb.is-end::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid rgba(148,193,31,.7); animation: orbPulse 1.8s ease-out infinite; }
-@keyframes orbPulse { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
-@media (max-width: 900px) { .journey { display: none; } }
-
 /* ---------- Textos legales ---------- */
 .legal { border: 0; padding: 0; border-radius: var(--radius); width: min(820px, calc(100vw - 32px)); max-height: calc(100svh - 40px); background: var(--paper); color: var(--ink); overflow: hidden; }
 .legal[open] { display: block; animation: bioIn .7s var(--ease); }
