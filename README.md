@@ -45,3 +45,10 @@ Al pulsar «Solicitar primera cita», la solicitud llega por email a **juanmartm
 
 - La **primera vez** que alguien envía el formulario desde la web publicada, FormSubmit manda a esa dirección un correo de **activación**: hay que pulsar «Activate Form» una sola vez. A partir de ahí, cada solicitud llega directamente.
 - El envío directo funciona cuando la web está publicada en internet. Si se abre el archivo en local o falla la conexión, se abre el programa de correo con el mensaje ya preparado para esa misma dirección.
+
+## Reservas con cada psicóloga
+Sección «Reserva tu cita»: el visitante elige psicóloga (Pilar, Zulema, Carlota o Estefanía), día (próximas 3 semanas), hora y deja sus datos. La solicitud llega por email a la misma dirección que el formulario (`CITA_EMAIL` en `js/main.js`) y el centro llama para confirmar.
+
+- **Horarios:** están en `js/booking.js`, en `PROS`. Ahora todas tienen el mismo horario de ejemplo (lunes a viernes, 10–14 h y 16–20 h); hay que poner el real de cada una (`days`: 1 = lunes … 5 = viernes; `hours`: horas de inicio).
+- No es una agenda conectada: no bloquea huecos ya ocupados. Por eso se presenta como solicitud a confirmar.
+- Desde la ficha de cada psicóloga, «Reservar con ella» lleva a la reserva con ella ya elegida.

@@ -43,11 +43,11 @@
     <nav class="nav" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#equipo">Equipo</a>
-      <a href="#altas-capacidades">Altas capacidades</a>
+      <a href="#reservas">Reservas</a>
       <a href="#resenas">Reseñas</a>
       <a href="#donde-estamos">Dónde estamos</a>
     </nav>
-    <a href="#contacto" class="btn btn--small btn--dark magnetic" data-cursor="Cita"><span>Pide cita</span></a>
+    <a href="#reservas" class="btn btn--small btn--dark magnetic" data-cursor="Cita"><span>Reservar cita</span></a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -57,6 +57,7 @@
       <a href="#equipo">Equipo</a>
       <a href="#altas-capacidades">Altas capacidades</a>
       <a href="#claves">Cómo trabajamos</a>
+      <a href="#reservas">Reservas</a>
       <a href="#resenas">Reseñas</a>
       <a href="#donde-estamos">Dónde estamos</a>
       <a href="#faq">Preguntas</a>
@@ -80,7 +81,7 @@
         <div class="hero__bottom">
           <p class="hero__lead">Te ayudamos a soltar lo que frena tu avance para que la calma, la confianza y la alegría vuelvan a ocupar su sitio.</p>
           <div class="hero__ctas">
-            <a href="#contacto" class="btn btn--primary magnetic" data-cursor="Cita"><span>Solicitar primera cita</span><i class="btn__arrow">→</i></a>
+            <a href="#reservas" class="btn btn--primary magnetic" data-cursor="Cita"><span>Reservar primera cita</span><i class="btn__arrow">→</i></a>
             <a href="tel:+34876019898" class="btn btn--ghost magnetic"><span>876 01 98 98</span></a>
           </div>
         </div>
@@ -212,6 +213,79 @@
           <div class="member__info"><h3>Estefanía Celdrán</h3><p>Jóvenes y terapia conductual</p></div>
         </button>
       </div>
+    </section>
+
+    <!-- ============ RESERVAS ============ -->
+    <section class="booking" id="reservas">
+      <div class="booking__head">
+        <p class="eyebrow">Reservas</p>
+        <h2 class="h2">Reserva tu cita<br>con <em>cada psicóloga</em></h2>
+        <p class="lead">Elige con quién quieres hablar, el día y la hora que mejor te vengan. Te llamamos para confirmarla.</p>
+      </div>
+      <form class="bk" id="booking-form" novalidate>
+        <fieldset class="bk-step">
+          <legend><span>1</span> ¿Con quién?</legend>
+          <div class="bk-pros">
+            <label class="bk-pro">
+              <input type="radio" name="profesional" value="pilar" required>
+              <span class="bk-pro__card">
+                <img src="assets/img/pilar.jpg" alt="" loading="lazy">
+                <span><strong>Pilar Giménez</strong><small>Adultos, pareja y altas capacidades</small></span>
+              </span>
+            </label>
+            <label class="bk-pro">
+              <input type="radio" name="profesional" value="zulema" required>
+              <span class="bk-pro__card">
+                <img src="assets/img/zulema.jpg" alt="" loading="lazy">
+                <span><strong>Zulema Camarena</strong><small>Crecimiento personal</small></span>
+              </span>
+            </label>
+            <label class="bk-pro">
+              <input type="radio" name="profesional" value="carlota" required>
+              <span class="bk-pro__card">
+                <img src="assets/img/carlota.jpg" alt="" loading="lazy">
+                <span><strong>Carlota Flores</strong><small>Niños, adolescentes y familias</small></span>
+              </span>
+            </label>
+            <label class="bk-pro">
+              <input type="radio" name="profesional" value="estefania" required>
+              <span class="bk-pro__card">
+                <img src="assets/img/estefania.jpg" alt="" loading="lazy">
+                <span><strong>Estefanía Celdrán</strong><small>Jóvenes y terapia conductual</small></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bk-step" data-step="day" disabled>
+          <legend><span>2</span> ¿Qué día?</legend>
+          <div class="bk-days" data-days></div>
+        </fieldset>
+
+        <fieldset class="bk-step" data-step="time" disabled>
+          <legend><span>3</span> ¿A qué hora?</legend>
+          <div class="bk-times" data-times><p class="bk-hint">Primero elige un día.</p></div>
+        </fieldset>
+
+        <fieldset class="bk-step" data-step="data" disabled>
+          <legend><span>4</span> Tus datos</legend>
+          <div class="bk-fields">
+            <label><span>Nombre</span><input name="nombre" required autocomplete="name"></label>
+            <label><span>Teléfono</span><input name="telefono" type="tel" required autocomplete="tel"></label>
+            <label><span>Email (opcional)</span><input name="email" type="email" autocomplete="email"></label>
+            <label><span>Modalidad</span>
+              <select name="modalidad"><option>Presencial</option><option>Online</option></select>
+            </label>
+            <label class="bk-wide"><span>Motivo de la consulta (opcional)</span><textarea name="motivo" rows="2"></textarea></label>
+          </div>
+        </fieldset>
+
+        <div class="bk-summary">
+          <p class="bk-summary__text" data-summary>Elige profesional, día y hora.</p>
+          <button class="btn btn--primary magnetic" type="submit" data-cursor="Reservar" disabled><span>Solicitar reserva</span><i class="btn__arrow">→</i></button>
+          <p class="bk-note" data-note>Es una solicitud: te llamaremos para confirmar la cita.</p>
+        </div>
+      </form>
     </section>
 
     <!-- ============ IMAGEN PARALLAX ============ -->
@@ -358,7 +432,7 @@
   <dialog class="bio" id="bio">
     <button class="bio__close" aria-label="Cerrar">×</button>
     <div class="bio__img"><img alt=""></div>
-    <div class="bio__text"><p class="eyebrow">Psicóloga clínica</p><h3></h3><div class="bio__body"></div><a href="#contacto" class="btn btn--primary bio__cta"><span>Pedir cita</span><i class="btn__arrow">→</i></a></div>
+    <div class="bio__text"><p class="eyebrow">Psicóloga clínica</p><h3></h3><div class="bio__body"></div><a href="#reservas" class="btn btn--primary bio__cta"><span>Reservar con ella</span><i class="btn__arrow">→</i></a></div>
   </dialog>
 
   <!-- Barra de cita fija en móvil -->
@@ -369,5 +443,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/hero3d.js"></script>
-  <script src="js/main.js"></script></body>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script></body>
 </html>

@@ -49,6 +49,7 @@
   const dialog = $('#bio');
   $$('[data-member]').forEach((btn) => btn.addEventListener('click', () => {
     const d = BIOS[btn.dataset.member];
+    dialog.dataset.member = btn.dataset.member;
     $('.bio__img img', dialog).src = d.img;
     $('.bio__img img', dialog).alt = d.name;
     $('h3', dialog).textContent = d.name;
@@ -59,11 +60,12 @@
   $('.bio__close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => lenis && lenis.start());
-  $('.bio__cta').addEventListener('click', () => dialog.close());
+  $('.bio__cta').addEventListener('click', () => { dialog.close(); window.EA_selectPro && window.EA_selectPro(dialog.dataset.member); });
 
   /* ---------- Formulario → email preparado ---------- */
   // Las solicitudes de cita llegan por email a esta dirección (servicio gratuito FormSubmit)
   const CITA_EMAIL = 'juanmartmul@gmail.com';
+  window.EA_CITA_EMAIL = CITA_EMAIL;
   const form = $('#cita-form');
   const formNote = $('.form__legal', form);
   form.addEventListener('submit', async (e) => {
@@ -192,7 +194,7 @@
     const counter = { v: 0 };
     tl.to(counter, {
       v: 100, duration: reduced ? .1 : 1.6, ease: 'power2.inOut',
-      onUpdate: () => { $('[data-count]').textContent = Math.round(counter.v); }
+      onUpdate: () => { const c = $('[data-count]'); if (c) c.textContent = Math.round(counter.v); }
     })
       .to('.loader__inner', { autoAlpha: 0, y: -30, duration: .5, ease: 'power3.in' })
       .to('.loader__curtain', { scaleY: 1, duration: .7, ease: 'power4.inOut' }, '<.1')
