@@ -463,3 +463,5 @@ body.on-hero .header:not(.is-scrolled) .burger span { background: var(--ink); }
 body.on-hero .cursor__dot { background: #EAF3F1; }
 body.on-hero .cursor__ring { border-color: rgba(234,243,241,.5); }
 body.on-hero .cursor.is-hover .cursor__ring { border-color: transparent; }
+.form__legal.is-ok { color: var(--lime); opacity: 1; font-weight: 600; }
+.form button[disabled] { opacity: .7; pointer-events: none; }

@@ -62,11 +62,42 @@
   $('.bio__cta').addEventListener('click', () => dialog.close());
 
   /* ---------- Formulario → email preparado ---------- */
-  $('#cita-form').addEventListener('submit', (e) => {
+  // Las solicitudes de cita llegan por email a esta dirección (servicio gratuito FormSubmit)
+  const CITA_EMAIL = 'juanmartmul@gmail.com';
+  const form = $('#cita-form');
+  const formNote = $('.form__legal', form);
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const f = new FormData(e.target);
+    const f = new FormData(form);
+    const btn = $('button[type="submit"]', form);
+    const label = $('span', btn);
+    const original = label.textContent;
+    const subject = 'Solicitud de primera cita · ' + f.get('servicio');
     const body = `Nombre: ${f.get('nombre')}\nTeléfono: ${f.get('telefono')}\nServicio: ${f.get('servicio')}\n\n${f.get('mensaje') || ''}`;
-    window.location.href = `mailto:info@espacioactua.com?subject=${encodeURIComponent('Solicitud de primera cita · ' + f.get('servicio'))}&body=${encodeURIComponent(body)}`;
+    btn.disabled = true;
+    label.textContent = 'Enviando…';
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CITA_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: subject, _template: 'table', _captcha: 'false',
+          Nombre: f.get('nombre'), Teléfono: f.get('telefono'), Servicio: f.get('servicio'), Mensaje: f.get('mensaje') || '—'
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error al enviar');
+      form.reset();
+      label.textContent = '¡Solicitud enviada!';
+      formNote.textContent = 'Gracias. Hemos recibido tu solicitud y te llamaremos lo antes posible.';
+      formNote.classList.add('is-ok');
+      setTimeout(() => { label.textContent = original; btn.disabled = false; }, 5000);
+    } catch (err) {
+      // Si el envío directo falla (sin conexión, o abriendo el archivo sin servidor), se abre el correo preparado
+      label.textContent = original;
+      btn.disabled = false;
+      window.location.href = `mailto:${CITA_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
   });
 
   /* ---------- Menú móvil ---------- */

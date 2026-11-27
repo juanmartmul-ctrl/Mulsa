@@ -39,3 +39,9 @@ La sección «Lee nuestras reseñas» muestra la nota de Google (4,7) en una tar
 
 ## Mapa
 La sección «Dónde estamos» incrusta la ficha de Google Maps del centro (C/ Clara Campoamor, 28, entrada por María Echarri, frente al portal 22) y tiene un botón «Cómo llegar».
+
+## Formulario de cita
+Al pulsar «Solicitar primera cita», la solicitud llega por email a **juanmartmul@gmail.com** mediante el servicio gratuito FormSubmit (sin servidor propio). La dirección está en `js/main.js` (`CITA_EMAIL`).
+
+- La **primera vez** que alguien envía el formulario desde la web publicada, FormSubmit manda a esa dirección un correo de **activación**: hay que pulsar «Activate Form» una sola vez. A partir de ahí, cada solicitud llega directamente.
+- El envío directo funciona cuando la web está publicada en internet. Si se abre el archivo en local o falla la conexión, se abre el programa de correo con el mensaje ya preparado para esa misma dirección.
