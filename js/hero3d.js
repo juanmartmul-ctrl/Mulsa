@@ -1,7 +1,9 @@
 /* =========================================================
-   Espacio Actúa — Escena 3D (Three.js)
-   Una "mente" orgánica que respira con los colores del logo.
-   Reacciona al ratón, al scroll y se calma con el tiempo.
+   Espacio Actúa — Cerebro 3D (Three.js)
+   Un cerebro humano generado en tiempo real: dos hemisferios
+   con circunvoluciones, cisura central, lóbulos temporales,
+   cerebelo y tronco. Tonos turquesa de la marca con impulsos
+   de luz que lo recorren. Gira con el ratón y con el scroll.
    ========================================================= */
 (function () {
   const NOISE = /* glsl */`
@@ -29,58 +31,102 @@
       return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
     }`;
 
+  // uPart: 0 = cerebro (hemisferios), 1 = cerebelo, 2 = tronco
   const VERT = NOISE + /* glsl */`
-    uniform float uTime; uniform float uAmp; uniform float uFreq; uniform vec2 uMouse;
-    varying vec3 vNormal; varying vec3 vView; varying float vNoise; varying vec3 vPos;
-    float displace(vec3 p){
-      float n = snoise(p*uFreq + vec3(uTime*.18, uTime*.12, 0.0));
-      n += .5*snoise(p*uFreq*2.1 - vec3(0.0, uTime*.2, uTime*.1));
-      return n;
+    uniform float uTime; uniform float uPart; uniform float uBreath;
+    varying vec3 vNormal; varying vec3 vView; varying float vFold; varying vec3 vPos;
+
+    // Forma base de cada parte a partir de un punto de la esfera unidad
+    vec3 base(vec3 s){
+      vec3 p = s;
+      if (uPart < .5) {
+        p *= vec3(.95, .80, 1.20);                       // ancho, alto, largo
+        if (p.y < 0.0) p.y *= .62;                       // base más plana
+        p.x *= 1.0 - .10 * smoothstep(.2, 1.2, p.z);     // frontal más estrecho
+        float tl = exp(-pow((p.y + .22) / .20, 2.0)) * exp(-pow((p.z - .10) / .50, 2.0));
+        p.x *= 1.0 + .12 * tl;                           // lóbulos temporales
+        p.y -= .10 * tl * step(p.y, 0.0);
+        p.z *= 1.0 + .05 * smoothstep(.0, -.6, p.y) * step(p.z, 0.0); // occipital
+      } else if (uPart < 1.5) {
+        p *= vec3(.62, .30, .40);
+      } else {
+        p *= vec3(.16, .42, .16);
+      }
+      return p;
+    }
+    // Pliegues (circunvoluciones y surcos) + cisura entre hemisferios
+    float folds(vec3 s, out float sulcus){
+      if (uPart < .5) {
+        // surcos estrechos donde el ruido cruza cero; circunvoluciones redondeadas entre ellos
+        vec3 q = s * vec3(1.0, 1.15, .9);
+        float a = abs(snoise(q * 2.7 + vec3(1.7, 0.0, 4.2)));
+        float b = abs(snoise(q * 4.4 + vec3(9.1, 3.3, 0.5)));
+        float s1 = 1.0 - smoothstep(0.0, .17, a);
+        float s2 = (1.0 - smoothstep(0.0, .12, b)) * smoothstep(.12, .3, a);
+        float g1 = sqrt(smoothstep(0.0, .45, a));
+        float fis = exp(-pow(s.x / .06, 2.0)) * smoothstep(-.25, .35, s.y);
+        sulcus = max(max(s1, s2 * .6), fis);
+        return g1 * .035 - s1 * .05 - s2 * .022 - fis * .20;
+      } else if (uPart < 1.5) {
+        float l = sin(s.y * 46.0 + snoise(s * 4.0) * 1.5);
+        sulcus = smoothstep(.55, 1.0, l);
+        float fis = exp(-pow(s.x / .06, 2.0)) * .5;
+        return -sulcus * .022 - fis * .05;
+      }
+      sulcus = 0.0;
+      return 0.0;
+    }
+    vec3 shape(vec3 s, out float sulcus){
+      vec3 p = base(s);
+      float d = folds(s, sulcus);
+      return p + normalize(p) * d;
     }
     void main(){
-      vec3 p = position;
-      float n = displace(normalize(p) + vec3(uMouse*.35, 0.0));
-      vNoise = n;
-      vec3 displaced = p + normal * n * uAmp;
-      // normal aproximada por diferencias finitas
-      vec3 t = normalize(cross(normal, vec3(0.0,1.0,0.0)) + 1e-4);
-      vec3 b = normalize(cross(normal, t));
-      float e = .015;
-      vec3 pt = p + t*e; vec3 pb = p + b*e;
-      vec3 dt = pt + normalize(pt) * displace(normalize(pt)+vec3(uMouse*.35,0.0)) * uAmp;
-      vec3 db = pb + normalize(pb) * displace(normalize(pb)+vec3(uMouse*.35,0.0)) * uAmp;
-      vec3 nn = normalize(cross(dt - displaced, db - displaced));
-      if (dot(nn, normal) < 0.0) nn = -nn;
-      vNormal = normalize(normalMatrix * nn);
-      vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
+      vec3 s = normalize(position);
+      float sul;
+      vec3 p = shape(s, sul);
+      vec3 t = normalize(cross(s, abs(s.y) < .99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+      vec3 b = normalize(cross(s, t));
+      float e = .012, tmp;
+      vec3 pt = shape(normalize(s + t * e), tmp);
+      vec3 pb = shape(normalize(s + b * e), tmp);
+      vec3 n = normalize(cross(pt - p, pb - p));
+      if (dot(n, p) < 0.0) n = -n;
+      p *= 1.0 + uBreath * .012 * sin(uTime * 1.2);
+      vNormal = normalize(normalMatrix * n);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
       vView = normalize(-mv.xyz);
-      vPos = displaced;
+      vFold = sul;
+      vPos = p;
       gl_Position = projectionMatrix * mv;
     }`;
 
   const FRAG = /* glsl */`
-    uniform float uTime; uniform vec3 cTeal; uniform vec3 cLime; uniform vec3 cYellow; uniform vec3 cOrange; uniform vec3 cMagenta; uniform float uDark;
-    varying vec3 vNormal; varying vec3 vView; varying float vNoise; varying vec3 vPos;
-    vec3 palette(float t){
-      t = fract(t);
-      if (t < .25) return mix(cTeal, cLime, t*4.0);
-      if (t < .45) return mix(cLime, cYellow, (t-.25)*5.0);
-      if (t < .6)  return mix(cYellow, cOrange, (t-.45)/.15);
-      if (t < .8)  return mix(cOrange, cMagenta, (t-.6)*5.0);
-      return mix(cMagenta, cTeal, (t-.8)*5.0);
-    }
+    uniform float uTime; uniform float uDark; uniform float uPart;
+    uniform vec3 cDeep; uniform vec3 cBase; uniform vec3 cLight; uniform vec3 cGlow;
+    varying vec3 vNormal; varying vec3 vView; varying float vFold; varying vec3 vPos;
     void main(){
       vec3 n = normalize(vNormal);
-      float fres = pow(1.0 - max(dot(n, vView), 0.0), 2.2);
-      float t = vNoise*.3 + vPos.y*.2 + vPos.x*.1 + uTime*.035;
-      vec3 base = palette(t);
-      vec3 light = normalize(vec3(.4,.8,.6));
-      float diff = max(dot(n, light), 0.0);
-      float spec = pow(max(dot(reflect(-light, n), vView), 0.0), 40.0);
-      vec3 col = base*(.55 + .55*diff);
-      col = mix(col, palette(t+.35), fres*.75);
-      col += spec*.45;
-      col = mix(col, vec3(1.0), (1.0-uDark)*fres*.25);
+      vec3 v = normalize(vView);
+      vec3 L1 = normalize(vec3(.5, .9, .7));
+      vec3 L2 = normalize(vec3(-.7, -.2, .4));
+      float diff = max(dot(n, L1), 0.0);
+      float fill = max(dot(n, L2), 0.0);
+      float fres = pow(1.0 - max(dot(n, v), 0.0), 2.4);
+      float spec = pow(max(dot(reflect(-L1, n), v), 0.0), 28.0);
+
+      vec3 col = mix(cBase, cLight, smoothstep(.2, 1.0, diff) * .55);
+      col = mix(col, cDeep, clamp(vFold, 0.0, 1.0) * .8);
+      col *= .62 + .48 * diff + .18 * fill;
+      col += spec * .28 * (1.0 - vFold);
+      col = mix(col, cLight, fres * (.45 + .25 * uDark));
+
+      // impulsos nerviosos: ondas suaves de luz que recorren el cerebro
+      float w1 = sin(dot(vPos, normalize(vec3(.2, .3, 1.0))) * 7.0 - uTime * 1.6);
+      float w2 = sin(dot(vPos, normalize(vec3(-.6, .8, .1))) * 9.0 - uTime * 1.1 + 2.0);
+      float glow = smoothstep(.93, 1.0, w1) + smoothstep(.95, 1.0, w2) * .7;
+      col += cGlow * glow * (1.0 - vFold) * .38;
+
       gl_FragColor = vec4(col, 1.0);
     }`;
 
@@ -97,42 +143,58 @@
     const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
     camera.position.z = 6;
 
-    const uniforms = {
-      uTime: { value: 0 }, uAmp: { value: .26 }, uFreq: { value: .95 }, uMouse: { value: new THREE.Vector2() },
-      uDark: { value: opts.dark },
-      cTeal: { value: hex('#12A19A') }, cLime: { value: hex('#94C11F') }, cYellow: { value: hex('#FDCE17') },
-      cOrange: { value: hex('#EC800B') }, cMagenta: { value: hex('#E0074B') }
+    const shared = {
+      uTime: { value: 0 }, uDark: { value: opts.dark }, uBreath: { value: 1 },
+      cDeep: { value: hex(opts.dark ? '#06403D' : '#0A5753') },
+      cBase: { value: hex('#14A49C') },
+      cLight: { value: hex('#A8E6DF') },
+      cGlow: { value: hex('#D9F7C2') }
     };
-    const detail = window.innerWidth < 700 ? 96 : 160;
-    const geo = new THREE.SphereGeometry(opts.radius, detail, detail);
-    const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms });
-    const mesh = new THREE.Mesh(geo, mat);
+    const mkMat = (part) => new THREE.ShaderMaterial({
+      vertexShader: VERT, fragmentShader: FRAG,
+      uniforms: Object.assign({}, shared, { uPart: { value: part } })
+    });
+    const hi = window.innerWidth < 700 ? 150 : 220;
+    const brain = new THREE.Group();
+
+    const cerebrum = new THREE.Mesh(new THREE.SphereGeometry(1, hi, hi), mkMat(0));
+    const cerebellum = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), mkMat(1));
+    cerebellum.position.set(0, -.46, -.78);
+    cerebellum.rotation.x = .25;
+    const stem = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 32), mkMat(2));
+    stem.position.set(0, -.70, -.42);
+    stem.rotation.x = -.35;
+    brain.add(cerebrum, cerebellum, stem);
+    brain.scale.setScalar(opts.radius);
+
+    // Orientación: vista de tres cuartos, frente mirando hacia el texto
+    const pivot = new THREE.Group();
+    pivot.add(brain);
     const group = new THREE.Group();
-    group.add(mesh);
+    group.add(pivot);
     scene.add(group);
 
-    // Partículas: ideas flotando alrededor
+    // Partículas: pequeñas "sinapsis" alrededor, en dos tonos de la marca
     let points;
     if (opts.particles) {
-      const N = 380, pos = new Float32Array(N * 3), cols = new Float32Array(N * 3);
-      const palette = ['#12A19A', '#94C11F', '#FDCE17', '#EC800B', '#E0074B'].map(hex);
+      const N = 260, pos = new Float32Array(N * 3), cols = new Float32Array(N * 3);
+      const pal = [hex('#14A49C'), hex('#94C11F'), hex('#A8E6DF')];
       for (let i = 0; i < N; i++) {
-        const r = 2.1 + Math.random() * 2.4, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+        const r = 1.9 + Math.random() * 2.2, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
         pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-        pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+        pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * .8;
         pos[i * 3 + 2] = r * Math.cos(ph);
-        const c = palette[i % palette.length];
+        const c = pal[i % pal.length];
         cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
       }
       const pg = new THREE.BufferGeometry();
       pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       pg.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-      const pm = new THREE.PointsMaterial({ size: .035, vertexColors: true, transparent: true, opacity: .8, depthWrite: false });
-      points = new THREE.Points(pg, pm);
+      points = new THREE.Points(pg, new THREE.PointsMaterial({ size: .03, vertexColors: true, transparent: true, opacity: .75, depthWrite: false }));
       group.add(points);
     }
 
-    const state = { mx: 0, my: 0, tx: 0, ty: 0, scroll: 0, ampTarget: .26, visible: true, intro: 0 };
+    const state = { mx: 0, my: 0, tx: 0, ty: 0, scroll: 0, visible: true, intro: 0 };
 
     function resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -143,7 +205,6 @@
       const mobile = w < 760;
       group.position.x = mobile ? opts.mobileX : opts.offsetX * (camera.aspect * 2.2);
       group.position.y = mobile ? opts.mobileY : opts.offsetY;
-      
     }
     resize();
     window.addEventListener('resize', resize);
@@ -153,32 +214,30 @@
       state.ty = -((e.clientY / window.innerHeight) * 2 - 1);
     });
 
-    const io = new IntersectionObserver(([en]) => { state.visible = en.isIntersecting; }, { threshold: 0 });
-    io.observe(canvas);
+    new IntersectionObserver(([en]) => { state.visible = en.isIntersecting; }, { threshold: 0 }).observe(canvas);
 
     const clock = new THREE.Clock();
-    function tick() {
+    (function tick() {
       requestAnimationFrame(tick);
       if (!state.visible) return;
       const t = clock.getElapsedTime();
       state.mx += (state.tx - state.mx) * .045;
       state.my += (state.ty - state.my) * .045;
-      uniforms.uTime.value = t;
-      uniforms.uMouse.value.set(state.mx, state.my);
-      const speed = Math.min(Math.hypot(state.tx - state.mx, state.ty - state.my), 1);
-      uniforms.uAmp.value += ((state.ampTarget + speed * .25) - uniforms.uAmp.value) * .05;
-      mesh.rotation.y = t * .08 + state.mx * .5;
-      mesh.rotation.x = state.my * .35 + state.scroll * .8;
+      shared.uTime.value = t;
+      // giro suave continuo + ratón + scroll
+      pivot.rotation.y = -1.15 + Math.sin(t * .25) * .35 + state.mx * .6 + state.scroll * 1.6;
+      pivot.rotation.x = .32 - state.my * .25 + state.scroll * .3;
+      pivot.rotation.z = Math.sin(t * .3) * .04;
       if (points) { points.rotation.y = -t * .03 + state.mx * .2; points.rotation.x = state.my * .1; }
-      group.scale.setScalar((canvas.clientWidth < 760 ? opts.mobileScale : opts.scale) * (.6 + .4 * state.intro) * (1 - state.scroll * .25));
+      const s = (canvas.clientWidth < 760 ? opts.mobileScale : opts.scale) * (.6 + .4 * state.intro) * (1 - state.scroll * .2);
+      group.scale.setScalar(s);
       renderer.render(scene, camera);
-    }
-    tick();
+    })();
 
     return {
       setScroll(v) { state.scroll = v; },
       setIntro(v) { state.intro = v; },
-      setAmp(v) { state.ampTarget = v; },
+      setAmp() {},
       state
     };
   }

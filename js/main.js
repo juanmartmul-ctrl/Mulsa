@@ -110,8 +110,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroCanvas(); window.dispatchEvent(new Event('resize')); });
   const webgl = window.THREE && window.EA3D && EA3D.supportsWebGL();
   if (webgl) {
-    hero3d = EA3D.createBlob($('.hero__canvas'), { offsetX: .45, radius: 1.25, scale: .86, mobileX: 0, mobileY: -.05, mobileScale: .8 });
-    EA3D.createBlob($('.contact__canvas'), { dark: 1, offsetX: .6, offsetY: -.2, radius: 1.5, mobileY: -1.6, mobileScale: .7 });
+    hero3d = EA3D.createBlob($('.hero__canvas'), { offsetX: .5, radius: 1.25, scale: .8, mobileX: 0, mobileY: -.05, mobileScale: .95 });
+    EA3D.createBlob($('.contact__canvas'), { dark: 1, offsetX: .55, offsetY: .75, radius: 1.25, scale: .75, mobileY: -.05, mobileScale: 1.1 });
   }
   if (!hero3d) document.documentElement.classList.add('no-webgl');
 
