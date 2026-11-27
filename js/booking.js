@@ -12,6 +12,7 @@
      (termina en /exec). Ver google-apps-script/reservas.gs y el README.
      Si está vacía, las reservas se envían solo por email (FormSubmit). */
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwAMsyJncnP-SaUIZ9wA_8HHmaZSGzHMaaoLK6acSYwX877cHU4VAXLzWERlCoAguJN/exec';
+  window.EA_SHEET_URL = SHEET_URL; // también lo usa el formulario de contacto
   const takenCache = {}; // nombre de la psicóloga → Set de «AAAA-MM-DD HH:MM» ocupadas
 
   /* Horario de cada psicóloga: CAMBIAR AQUÍ por el horario real.

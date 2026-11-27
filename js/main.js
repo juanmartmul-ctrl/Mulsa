@@ -79,16 +79,40 @@
     btn.disabled = true;
     label.textContent = 'Enviando…';
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${CITA_EMAIL}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: subject, _template: 'table', _captcha: 'false',
-          Nombre: f.get('nombre'), Teléfono: f.get('telefono'), Servicio: f.get('servicio'), Mensaje: f.get('mensaje') || '—'
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error al enviar');
+      // 1) Se apunta en la hoja de reservas (Google Sheets), que además avisa por email
+      let sheetOk = false;
+      if (window.EA_SHEET_URL) {
+        try {
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          const res = await fetch(window.EA_SHEET_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              pro: 'Sin elegir (formulario de contacto)',
+              fecha: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+              dia: 'Pide que le llamen',
+              hora: `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
+              nombre: f.get('nombre'), telefono: f.get('telefono'), email: '',
+              modalidad: '—', motivo: f.get('servicio') + (f.get('mensaje') ? ' — ' + f.get('mensaje') : '')
+            })
+          });
+          const data = await res.json();
+          sheetOk = !!(data && data.ok);
+        } catch (e) { console.warn('La hoja no respondió; se envía por email.', e); }
+      }
+      // 2) Si no hay hoja o falla, se envía por email
+      if (!sheetOk) {
+        const res = await fetch(`https://formsubmit.co/ajax/${CITA_EMAIL}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: subject, _template: 'table', _captcha: 'false',
+            Nombre: f.get('nombre'), Teléfono: f.get('telefono'), Servicio: f.get('servicio'), Mensaje: f.get('mensaje') || '—'
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error al enviar');
+      }
       form.reset();
       label.textContent = '¡Solicitud enviada!';
       formNote.textContent = 'Gracias. Hemos recibido tu solicitud y te llamaremos lo antes posible.';
