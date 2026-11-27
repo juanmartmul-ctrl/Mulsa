@@ -11,7 +11,7 @@
   /* Hoja de reservas (Google Sheets). Pega aquí la URL de la aplicación web de Apps Script
      (termina en /exec). Ver google-apps-script/reservas.gs y el README.
      Si está vacía, las reservas se envían solo por email (FormSubmit). */
-  const SHEET_URL = '';
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbw7ZqgDtzP5esY9vDMpVKSwMtY8H4MzB_ql71aue-iWL1tbbKQhk3k4fLdnm98HQIpO/exec';
   const takenCache = {}; // nombre de la psicóloga → Set de «AAAA-MM-DD HH:MM» ocupadas
 
   /* Horario de cada psicóloga: CAMBIAR AQUÍ por el horario real.
@@ -150,19 +150,34 @@
     };
     const label = $('span', submit), original = label.textContent;
     submit.disabled = true; label.textContent = 'Enviando…';
+    const viaEmail = async () => {
+      const payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
+      if (f.get('email')) payload._replyto = f.get('email');
+      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error');
+    };
     try {
+      let sheetOk = false;
       if (SHEET_URL) {
-        // text/plain evita la petición previa CORS; Apps Script lee el JSON igualmente
-        const res = await fetch(SHEET_URL, {
-          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            pro: pro.name, fecha: state.date, dia: dateText(), hora: state.time,
-            nombre: f.get('nombre'), telefono: f.get('telefono'), email: f.get('email') || '',
-            modalidad: f.get('modalidad'), motivo: f.get('motivo') || ''
-          })
-        });
-        const data = await res.json();
-        if (data.taken) {
+        let data = null;
+        try {
+          // text/plain evita la petición previa CORS; Apps Script lee el JSON igualmente
+          const res = await fetch(SHEET_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              pro: pro.name, fecha: state.date, dia: dateText(), hora: state.time,
+              nombre: f.get('nombre'), telefono: f.get('telefono'), email: f.get('email') || '',
+              modalidad: f.get('modalidad'), motivo: f.get('motivo') || ''
+            })
+          });
+          data = await res.json();
+        } catch (e) {
+          console.warn('La hoja de reservas no respondió bien; se envía por email.', e);
+        }
+        if (data && data.taken) {
           // otra persona la reservó justo antes
           (takenCache[pro.name] = takenCache[pro.name] || new Set()).add(`${state.date} ${state.time}`);
           state.time = null; renderTimes(); update();
@@ -171,17 +186,13 @@
           note.classList.add('is-error');
           return;
         }
-        if (!data.ok) throw new Error(data.error || 'Error');
-        (takenCache[pro.name] = takenCache[pro.name] || new Set()).add(`${state.date} ${state.time}`);
-      } else {
-        const payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
-        if (f.get('email')) payload._replyto = f.get('email');
-        const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error');
+        if (data && data.ok) {
+          sheetOk = true;
+          (takenCache[pro.name] = takenCache[pro.name] || new Set()).add(`${state.date} ${state.time}`);
+        }
       }
+      // Sin hoja, o si la hoja falla, la reserva llega igualmente por email
+      if (!sheetOk) await viaEmail();
       label.textContent = '¡Reserva solicitada!';
       note.textContent = `Gracias, ${f.get('nombre')}. Te llamaremos para confirmar tu cita con ${pro.name}.`;
       note.classList.add('is-ok');
