@@ -281,6 +281,7 @@
         </fieldset>
 
         <div class="bk-summary">
+          <label class="consent"><input type="checkbox" name="privacidad" required><span>He leído y acepto la <a href="#privacidad" data-legal="privacidad">política de privacidad</a> y consiento el tratamiento de los datos que facilito, incluidos los relativos a mi salud, para gestionar mi cita.</span></label>
           <p class="bk-summary__text" data-summary>Elige profesional, día y hora.</p>
           <button class="btn btn--primary magnetic" type="submit" data-cursor="Reservar" disabled><span>Solicitar reserva</span><i class="btn__arrow">→</i></button>
           <p class="bk-note" data-note>Es una solicitud: te llamaremos para confirmar la cita.</p>
@@ -368,7 +369,11 @@
         <a class="btn btn--primary magnetic" href="https://www.google.com/maps/dir/?api=1&amp;destination=Espacio%20actua%20zaragoza" target="_blank" rel="noopener" data-cursor="Ir"><span>Cómo llegar</span><i class="btn__arrow">→</i></a>
       </div>
       <div class="where__map">
-        <iframe title="Mapa de Espacio Actúa en Google Maps" src="https://maps.google.com/maps?q=Espacio%20actua%20zaragoza&amp;t=m&amp;z=16&amp;output=embed&amp;iwloc=near&amp;hl=es" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="where__consent">
+          <p>El mapa de Google usa cookies de terceros.</p>
+          <button type="button" class="btn btn--primary" data-cookies="si"><span>Mostrar el mapa</span></button>
+        </div>
+        <iframe title="Mapa de Espacio Actúa en Google Maps" data-src="https://maps.google.com/maps?q=Espacio%20actua%20zaragoza&amp;t=m&amp;z=16&amp;output=embed&amp;iwloc=near&amp;hl=es" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </section>
 
@@ -411,8 +416,9 @@
             </select>
           </label>
           <label><span>Mensaje (opcional)</span><textarea name="mensaje" rows="3"></textarea></label>
+          <label class="consent"><input type="checkbox" name="privacidad" required><span>He leído y acepto la <a href="#privacidad" data-legal="privacidad">política de privacidad</a> y consiento el tratamiento de los datos que facilito, incluidos los relativos a mi salud, para gestionar mi cita.</span></label>
           <button class="btn btn--primary btn--light magnetic" type="submit" data-cursor="Enviar"><span>Solicitar primera cita</span><i class="btn__arrow">→</i></button>
-          <p class="form__legal">Te contestamos lo antes posible. Tus datos solo se usarán para responder a tu solicitud.</p>
+          <p class="form__legal">Te contestamos lo antes posible. Responsable: M.ª Pilar Giménez Sorribas (Espacio Actúa). Finalidad: gestionar tu cita. Derechos: acceso, rectificación y supresión en info@espacioactua.com.</p>
         </form>
       </div>
     </section>
@@ -423,7 +429,7 @@
     <div class="footer__row">
       <img src="assets/img/logo.png" alt="Espacio Actúa" class="footer__logo">
       <p>C/ Clara Campoamor, 28 (entrada por María Echarri) · 50018 Zaragoza<br>Centro sanitario autorizado por la D.G.A.</p>
-      <nav class="footer__links"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></nav>
+      <nav class="footer__links"><a href="#aviso-legal" data-legal="aviso-legal">Aviso legal</a><a href="#privacidad" data-legal="privacidad">Privacidad</a><a href="#cookies" data-legal="cookies">Cookies</a><button type="button" class="footer__cookie" data-cookie-settings>Configurar cookies</button></nav>
       <p class="footer__copy">© <span data-year></span> Espacio Actúa</p>
     </div>
   </footer>
@@ -448,6 +454,107 @@
     <div class="bio__text"><p class="eyebrow">Psicóloga clínica</p><h3></h3><div class="bio__body"></div><a href="#reservas" class="btn btn--primary bio__cta"><span>Reservar con ella</span><i class="btn__arrow">→</i></a></div>
   </dialog>
 
+  <!-- Textos legales -->
+  <dialog class="legal" id="aviso-legal" aria-labelledby="aviso-legal-t">
+    <button class="bio__close legal__close" aria-label="Cerrar">Cerrar <span aria-hidden="true">×</span></button>
+    <div class="legal__text">
+      <p class="eyebrow">Información legal</p>
+      <h3 id="aviso-legal-t">Aviso legal</h3>
+      <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), te informamos de los datos del titular de este sitio web:</p>
+      <ul class="legal__data">
+          <li><strong>Titular:</strong> M.ª Pilar Giménez Sorribas</li>
+          <li><strong>Nombre comercial:</strong> Espacio Actúa</li>
+          <li><strong>NIF:</strong> 17761566T</li>
+          <li><strong>Domicilio:</strong> C/ Clara Campoamor, 28, local (entrada por María Echarri, frente al portal 22), 50018 Zaragoza</li>
+          <li><strong>Teléfono:</strong> 976 90 63 38</li>
+          <li><strong>Email:</strong> <a href="mailto:info@espacioactua.com">info@espacioactua.com</a></li>
+        </ul>
+      <p>Espacio Actúa es un centro sanitario autorizado por el Departamento de Sanidad del Gobierno de Aragón. Las psicólogas sanitarias del equipo están colegiadas en el Colegio Profesional de la Psicología de Aragón.</p>
+      <h4>Condiciones de uso</h4>
+      <p>Al navegar por esta web aceptas estas condiciones. Te comprometes a usar el sitio y sus contenidos de forma lícita, sin dañar su funcionamiento ni los derechos de terceros. El titular puede modificar los contenidos y estas condiciones en cualquier momento; la versión publicada es la vigente.</p>
+      <h4>Contenido y responsabilidad</h4>
+      <p>La información de esta web es orientativa y no sustituye a una consulta profesional. El titular no se responsabiliza de los daños derivados de un uso indebido de la web ni de las interrupciones por causas técnicas ajenas a su control. Los enlaces a sitios de terceros (Google Maps, reseñas, redes sociales) se ofrecen por comodidad; el titular no controla ni responde de sus contenidos.</p>
+      <h4>Propiedad intelectual e industrial</h4>
+      <p>Los textos, fotografías, logotipos, diseño y código de esta web pertenecen al titular o se usan con autorización. Queda prohibida su reproducción, distribución o transformación sin permiso escrito, salvo para uso personal y privado.</p>
+      <h4>Legislación aplicable</h4>
+      <p>Estas condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Zaragoza, salvo que la normativa de consumidores establezca otro fuero.</p>
+    </div>
+  </dialog>
+
+  <dialog class="legal" id="privacidad" aria-labelledby="privacidad-t">
+    <button class="bio__close legal__close" aria-label="Cerrar">Cerrar <span aria-hidden="true">×</span></button>
+    <div class="legal__text">
+      <p class="eyebrow">Protección de datos</p>
+      <h3 id="privacidad-t">Política de privacidad</h3>
+      <p>Cuidamos tus datos con la misma confidencialidad que tu consulta. Esta política cumple el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+      <h4>Responsable del tratamiento</h4>
+      <ul class="legal__data">
+          <li><strong>Titular:</strong> M.ª Pilar Giménez Sorribas</li>
+          <li><strong>Nombre comercial:</strong> Espacio Actúa</li>
+          <li><strong>NIF:</strong> 17761566T</li>
+          <li><strong>Domicilio:</strong> C/ Clara Campoamor, 28, local (entrada por María Echarri, frente al portal 22), 50018 Zaragoza</li>
+          <li><strong>Teléfono:</strong> 976 90 63 38</li>
+          <li><strong>Email:</strong> <a href="mailto:info@espacioactua.com">info@espacioactua.com</a></li>
+        </ul>
+      <h4>Qué datos recogemos</h4>
+      <p>Los que nos das en los formularios de reserva y de primera cita: nombre, teléfono, email (opcional), modalidad, profesional, día y hora elegidos y, si quieres contárnoslo, el motivo de la consulta. Este último puede incluir información sobre tu salud; solo la tratamos con tu consentimiento explícito y únicamente para preparar tu atención. Te recomendamos no escribir más detalle del necesario: lo hablaremos en consulta.</p>
+      <h4>Para qué los usamos</h4>
+      <ul>
+        <li>Gestionar tu solicitud de cita y llamarte para confirmarla.</li>
+        <li>Responder a tus preguntas.</li>
+        <li>Si llegas a ser paciente, la historia clínica se rige por la Ley 41/2002 de autonomía del paciente.</li>
+      </ul>
+      <p>No enviamos publicidad ni elaboramos perfiles.</p>
+      <h4>Legitimación</h4>
+      <p>Tu consentimiento, que das al marcar la casilla de los formularios (art. 6.1.a y 9.2.a RGPD), y la aplicación de medidas precontractuales a petición tuya (art. 6.1.b). Puedes retirar el consentimiento cuando quieras.</p>
+      <h4>Cuánto tiempo los guardamos</h4>
+      <p>Las solicitudes que no terminen en cita se borran en un plazo máximo de 12 meses. Los datos de pacientes se conservan el tiempo que exige la normativa sanitaria (al menos 5 años desde el alta).</p>
+      <h4>Quién más los trata</h4>
+      <p>No cedemos tus datos a terceros, salvo obligación legal. Para que la web funcione usamos estos proveedores, que actúan como encargados del tratamiento:</p>
+      <ul>
+        <li><strong>Google (Google Workspace / Sheets y Gmail)</strong>: agenda de reservas y correo.</li>
+        <li><strong>FormSubmit</strong>: envío del formulario a nuestro correo si la agenda no responde.</li>
+      </ul>
+      <p>Pueden implicar transferencias internacionales a EE. UU., amparadas en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo de la Comisión Europea.</p>
+      <h4>Tus derechos</h4>
+      <p>Puedes pedir el acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos escribiendo a <a href="mailto:info@espacioactua.com">info@espacioactua.com</a> o en el centro, con una copia de tu documento de identidad. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+      <h4>Seguridad</h4>
+      <p>Aplicamos medidas técnicas y organizativas adecuadas (conexión cifrada, acceso restringido al personal del centro y secreto profesional) para proteger tus datos.</p>
+    </div>
+  </dialog>
+
+  <dialog class="legal" id="cookies" aria-labelledby="cookies-t">
+    <button class="bio__close legal__close" aria-label="Cerrar">Cerrar <span aria-hidden="true">×</span></button>
+    <div class="legal__text">
+      <p class="eyebrow">Cookies</p>
+      <h3 id="cookies-t">Política de cookies</h3>
+      <p>Las cookies son pequeños archivos que una web guarda en tu navegador. Esta web <strong>no usa cookies de publicidad ni de analítica</strong>.</p>
+      <h4>Qué usamos</h4>
+      <div class="legal__table" role="region" aria-label="Cookies utilizadas" tabindex="0">
+        <table>
+          <thead><tr><th>Nombre</th><th>Quién</th><th>Para qué</th><th>Duración</th></tr></thead>
+          <tbody>
+            <tr><td>ea-cookies</td><td>Espacio Actúa (almacenamiento local)</td><td>Recordar si aceptas o rechazas el mapa. Técnica, exenta de consentimiento.</td><td>12 meses</td></tr>
+            <tr><td>NID, AEC, SOCS y similares</td><td>Google (mapa de «Dónde estamos»)</td><td>Mostrar el mapa interactivo y recordar sus preferencias. De terceros: solo se cargan si las aceptas.</td><td>Hasta 6 meses</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Las tipografías de la web se descargan de Google Fonts, que recibe tu dirección IP para servirlas pero no instala cookies.</p>
+      <h4>Cómo cambiar tu elección</h4>
+      <p>Puedes cambiarla cuando quieras aquí: <button type="button" class="legal__link" data-cookie-settings>configurar cookies</button>. También puedes borrar o bloquear las cookies desde los ajustes de tu navegador (Chrome, Safari, Firefox o Edge, en el apartado de privacidad).</p>
+      <p>Más información sobre las cookies de Google: <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">policies.google.com</a>.</p>
+    </div>
+  </dialog>
+
+  <!-- Aviso de cookies -->
+  <div class="cookie-bar" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+    <p>Usamos solo lo imprescindible. El mapa de Google instala cookies de terceros: ¿lo cargamos? <a href="#cookies" data-legal="cookies">Política de cookies</a></p>
+    <div class="cookie-bar__btns">
+      <button type="button" class="btn btn--ghost" data-cookies="no"><span>Rechazar</span></button>
+      <button type="button" class="btn btn--primary" data-cookies="si"><span>Aceptar</span></button>
+    </div>
+  </div>
+
   <!-- Barra de cita fija en móvil -->
   <a href="tel:+34876019898" class="mobile-cta"><span>Llamar · 876 01 98 98</span></a>
 
@@ -457,6 +564,7 @@
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/hero3d.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/legal.js"></script>
   <script src="js/booking.js"></script>
   <script src="js/journey.js"></script></body>
 </html>

@@ -196,6 +196,7 @@
   /* ---------- Scroll suave ---------- */
   if (!reduced && window.Lenis) {
     lenis = new Lenis({ lerp: .09, wheelMultiplier: 1 });
+    window.EA_lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
