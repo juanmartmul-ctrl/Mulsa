@@ -291,7 +291,7 @@ body::after {
 
 
 /* ---------- Reseñas ---------- */
-.reviews { padding: clamp(60px, 8vw, 120px) 0 clamp(100px, 12vw, 180px); overflow: hidden; }
+.reviews { padding: clamp(60px, 8vw, 120px) 0 clamp(60px, 8vw, 110px); }
 .reviews__head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px 6vw; align-items: end; padding: 0 var(--gutter); }
 .reviews__score { display: flex; align-items: center; gap: 20px; }
 .reviews__num { font-family: var(--serif); font-weight: 300; font-size: clamp(80px, 9vw, 140px); line-height: .9; letter-spacing: -.04em; }
@@ -301,18 +301,6 @@ body::after {
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stars--big { font-size: 30px; }
 .reviews__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; }
-.reviews__track { margin-top: 56px; display: flex; width: max-content; animation: revScroll calc(var(--n, 5) * 9s) linear infinite; }
-.reviews__track:hover { animation-play-state: paused; }
-.reviews__row { display: flex; gap: 20px; padding-right: 20px; }
-@keyframes revScroll { to { transform: translateX(-50%); } }
-.review { width: min(380px, 82vw); padding: 28px; border-radius: var(--radius); background: var(--white); box-shadow: 0 30px 60px -40px rgba(14,43,42,.35); display: flex; flex-direction: column; gap: 14px; }
-.review__head { display: flex; align-items: center; gap: 12px; }
-.review__head img, .review__ini { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
-.review__ini { display: grid; place-items: center; background: var(--teal); color: var(--white); font-weight: 700; }
-.review__name { display: block; font-weight: 700; }
-.review__head small { color: var(--ink-2); }
-.review p { margin: 0; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
-.reviews__attr { padding: 18px var(--gutter) 0; font-size: 13px; color: var(--ink-2); margin: 0; }
 
 /* ---------- Dónde estamos ---------- */
 .where { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; align-items: center; padding: 0 var(--gutter) clamp(100px, 12vw, 180px); }
@@ -433,5 +421,7 @@ body::after {
 }
 
 @media (max-width: 1240px) and (min-width: 901px) { .nav { gap: 20px; font-size: 14px; } }
+
+
 
 .reviews:not(.has-reviews) { padding-bottom: clamp(60px, 8vw, 110px); }

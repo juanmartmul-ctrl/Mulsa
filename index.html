@@ -15,16 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>
-    // Reseñas de Google en directo: pega aquí la clave de la API de Google Maps
-    // (con "Places API (New)" activada y restringida al dominio de la web).
-    // Sin clave, la sección muestra la nota de Google y el enlace a las reseñas.
-    window.EA_CONFIG = {
-      googleApiKey: '',
-      placeId: 'ChIJRanmeXAVWQ0RS1Rg70aAWfw',
-      placeQuery: 'Espacio Actua Zaragoza, Calle Clara Campoamor 28, 50018 Zaragoza'
-    };
-  </script>
-  <script>
     document.documentElement.classList.add('js');
     // Seguridad: si algo falla, a los 6 s se quita la pantalla de carga y se ve la web
     setTimeout(function () {
@@ -269,7 +259,7 @@
     </section>
 
     <!-- ============ RESEÑAS ============ -->
-    <section class="reviews" id="resenas" data-reviews-section>
+    <section class="reviews" id="resenas">
       <div class="reviews__head">
         <div>
           <p class="eyebrow">Reseñas en Google</p>
@@ -283,12 +273,10 @@
           </div>
         </div>
         <div class="reviews__actions">
-          <a class="btn btn--primary magnetic" data-reviews-link href="https://www.google.com/maps/search/?api=1&amp;query=Espacio%20actua%20zaragoza" target="_blank" rel="noopener" data-cursor="Ver"><span>Leer las reseñas</span><i class="btn__arrow">→</i></a>
+          <a class="btn btn--primary magnetic" href="https://www.google.com/maps/place/?q=place_id:ChIJRanmeXAVWQ0RS1Rg70aAWfw" target="_blank" rel="noopener" data-cursor="Ver"><span>Leer las reseñas</span><i class="btn__arrow">→</i></a>
           <a class="btn btn--ghost magnetic" href="https://bit.ly/3VKFKID" target="_blank" rel="noopener" data-cursor="Opinar"><span>Dejar una reseña</span></a>
         </div>
       </div>
-      <div class="reviews__track" data-reviews hidden></div>
-      <p class="reviews__attr" data-reviews-attr hidden>Reseñas publicadas en Google. Se actualizan automáticamente.</p>
     </section>
 
     <!-- ============ DÓNDE ESTAMOS ============ -->
@@ -379,7 +367,5 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/hero3d.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/reviews.js"></script>
-</body>
+  <script src="js/main.js"></script></body>
 </html>

@@ -34,14 +34,8 @@ assets/img/    logo y fotos (de la web actual)
 - Tarifas y bonos, si quieren mostrarlas.
 - Enlaces a aviso legal, privacidad y cookies.
 
-## Reseñas de Google en directo
-La sección «Reseñas» lee las reseñas reales de la ficha de Google del centro con la API oficial de Google Places, así que se actualizan solas.
-
-1. En Google Cloud Console, crea un proyecto y activa **Maps JavaScript API** y **Places API (New)**.
-2. Crea una clave de API y restríngela al dominio de la web (por ejemplo `https://espacioactua.com/*`).
-3. Pega la clave en `index.html`, en `window.EA_CONFIG.googleApiKey`.
-
-Google devuelve como máximo 5 reseñas (las más relevantes), además de la nota media y el número total. Sin clave, la sección muestra la nota y los botones para leer o dejar reseñas en Google.
+## Reseñas
+La sección «Reseñas» muestra la nota de Google (4,7 con 13 reseñas, a 27/11/2026) y dos botones: «Leer las reseñas» abre la ficha de Google del centro y «Dejar una reseña» abre directamente el formulario de Google (https://bit.ly/3VKFKID). La nota está escrita a mano: si cambia, se actualiza en `index.html` (busca `data-rating` y `data-count`). El mapa de «Dónde estamos» sí muestra siempre la nota actual de Google.
 
 ## Mapa
 La sección «Dónde estamos» incrusta la ficha de Google Maps del centro (C/ Clara Campoamor, 28, entrada por María Echarri, frente al portal 22) y tiene un botón «Cómo llegar».
