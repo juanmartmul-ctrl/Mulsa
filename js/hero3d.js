@@ -50,7 +50,7 @@
       } else if (uPart < 1.5) {
         p *= vec3(.62, .30, .40);
       } else {
-        p *= vec3(.16, .42, .16);
+        p *= vec3(.12, .34, .12);
       }
       return p;
     }
@@ -59,14 +59,24 @@
       if (uPart < .5) {
         // surcos estrechos donde el ruido cruza cero; circunvoluciones redondeadas entre ellos
         vec3 q = s * vec3(1.0, 1.15, .9);
+        // deformación del dominio: hace que los surcos serpenteen como en un cerebro real
+        q += vec3(snoise(q * 1.3 + 3.1), snoise(q * 1.3 + 7.7), snoise(q * 1.3 + 11.3)) * .22;
         float a = abs(snoise(q * 2.7 + vec3(1.7, 0.0, 4.2)));
-        float b = abs(snoise(q * 4.4 + vec3(9.1, 3.3, 0.5)));
-        float s1 = 1.0 - smoothstep(0.0, .17, a);
-        float s2 = (1.0 - smoothstep(0.0, .12, b)) * smoothstep(.12, .3, a);
-        float g1 = sqrt(smoothstep(0.0, .45, a));
+        float b = abs(snoise(q * 4.2 + vec3(9.1, 3.3, 0.5)));
+        float s1 = 1.0 - smoothstep(0.0, .15, a);
+        float s2 = (1.0 - smoothstep(0.0, .14, b)) * smoothstep(.15, .35, a);
+        float g1 = sqrt(smoothstep(0.0, .42, a));
+        // cisura interhemisférica
         float fis = exp(-pow(s.x / .06, 2.0)) * smoothstep(-.25, .35, s.y);
-        sulcus = max(max(s1, s2 * .6), fis);
-        return g1 * .035 - s1 * .05 - s2 * .022 - fis * .20;
+        // cisura lateral (de Silvio): separa el lóbulo temporal
+        float side = smoothstep(.35, .75, abs(s.x));
+        float wob = snoise(s * 3.0) * .03;
+        float lat = exp(-pow((s.y - (-.12 - .25 * s.z) + wob) / .065, 2.0)) * side * smoothstep(-.55, -.25, s.z) * smoothstep(.85, .45, s.z);
+        // surco central (de Rolando): baja desde lo alto hacia la cisura lateral
+        float cen = exp(-pow((s.z - (.02 + .16 * s.y) + wob) / .042, 2.0)) * smoothstep(-.08, .25, s.y) * smoothstep(.02, .15, abs(s.x));
+        cen *= smoothstep(-.12 - .25 * s.z + .05, -.12 - .25 * s.z + .18, s.y); // termina por encima de la cisura lateral
+        sulcus = max(max(max(s1, s2 * .35), fis), max(lat, cen * .9));
+        return g1 * .035 - s1 * .055 - s2 * .012 - fis * .20 - lat * .07 - cen * .05;
       } else if (uPart < 1.5) {
         float l = sin(s.y * 46.0 + snoise(s * 4.0) * 1.5);
         sulcus = smoothstep(.55, 1.0, l);
@@ -110,22 +120,20 @@
       vec3 v = normalize(vView);
       vec3 L1 = normalize(vec3(.5, .9, .7));
       vec3 L2 = normalize(vec3(-.7, -.2, .4));
-      float diff = max(dot(n, L1), 0.0);
+      // iluminación "envolvente": el tejido deja pasar algo de luz, sin sombras duras
+      float wrap = clamp((dot(n, L1) + .35) / 1.35, 0.0, 1.0);
       float fill = max(dot(n, L2), 0.0);
-      float fres = pow(1.0 - max(dot(n, v), 0.0), 2.4);
-      float spec = pow(max(dot(reflect(-L1, n), v), 0.0), 28.0);
+      float fres = pow(1.0 - max(dot(n, v), 0.0), 2.2);
+      float spec = pow(max(dot(reflect(-L1, n), v), 0.0), 38.0);
+      float fold = clamp(vFold, 0.0, 1.0);
 
-      vec3 col = mix(cBase, cLight, smoothstep(.2, 1.0, diff) * .55);
-      col = mix(col, cDeep, clamp(vFold, 0.0, 1.0) * .8);
-      col *= .62 + .48 * diff + .18 * fill;
-      col += spec * .28 * (1.0 - vFold);
-      col = mix(col, cLight, fres * (.45 + .25 * uDark));
-
-      // impulsos nerviosos: ondas suaves de luz que recorren el cerebro
-      float w1 = sin(dot(vPos, normalize(vec3(.2, .3, 1.0))) * 7.0 - uTime * 1.6);
-      float w2 = sin(dot(vPos, normalize(vec3(-.6, .8, .1))) * 9.0 - uTime * 1.1 + 2.0);
-      float glow = smoothstep(.93, 1.0, w1) + smoothstep(.95, 1.0, w2) * .7;
-      col += cGlow * glow * (1.0 - vFold) * .38;
+      vec3 col = mix(cBase, cLight, smoothstep(.35, 1.0, wrap) * .5);
+      col = mix(col, cDeep, fold * .85);                 // fondo de los surcos más oscuro
+      col *= .55 + .55 * wrap + .12 * fill;
+      col += cGlow * fres * (.30 + .20 * uDark);          // luz que atraviesa los bordes
+      col += vec3(1.0, .93, .92) * spec * .22 * (1.0 - fold); // brillo húmedo suave
+      // ligera variación de tono, como el tejido real
+      col *= 1.0 + .05 * sin(vPos.x * 13.0 + vPos.y * 9.0) * sin(vPos.z * 11.0);
 
       gl_FragColor = vec4(col, 1.0);
     }`;
@@ -145,10 +153,10 @@
 
     const shared = {
       uTime: { value: 0 }, uDark: { value: opts.dark }, uBreath: { value: 1 },
-      cDeep: { value: hex(opts.dark ? '#06403D' : '#0A5753') },
-      cBase: { value: hex('#14A49C') },
-      cLight: { value: hex('#A8E6DF') },
-      cGlow: { value: hex('#D9F7C2') }
+      cDeep: { value: hex(opts.dark ? '#6E2E38' : '#8E3F48') },
+      cBase: { value: hex('#E3A09E') },
+      cLight: { value: hex('#F8D6D1') },
+      cGlow: { value: hex('#E07A80') }
     };
     const mkMat = (part) => new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG,
@@ -162,7 +170,7 @@
     cerebellum.position.set(0, -.46, -.78);
     cerebellum.rotation.x = .25;
     const stem = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 32), mkMat(2));
-    stem.position.set(0, -.70, -.42);
+    stem.position.set(0, -.62, -.40);
     stem.rotation.x = -.35;
     brain.add(cerebrum, cerebellum, stem);
     brain.scale.setScalar(opts.radius);
@@ -178,7 +186,7 @@
     let points;
     if (opts.particles) {
       const N = 260, pos = new Float32Array(N * 3), cols = new Float32Array(N * 3);
-      const pal = [hex('#14A49C'), hex('#94C11F'), hex('#A8E6DF')];
+      const pal = [hex('#E8A3A3'), hex('#14A49C'), hex('#F3C9C4')];
       for (let i = 0; i < N; i++) {
         const r = 1.9 + Math.random() * 2.2, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
         pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
