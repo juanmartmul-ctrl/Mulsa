@@ -110,15 +110,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroCanvas(); window.dispatchEvent(new Event('resize')); });
   const webgl = window.THREE && window.EA3D && EA3D.supportsWebGL();
   if (webgl) {
-    hero3d = EA3D.createBlob($('.hero__canvas'), { offsetX: .5, radius: 1.25, scale: .8, mobileX: 0, mobileY: -.05, mobileScale: .95 });
-    EA3D.createBlob($('.contact__canvas'), { dark: 1, offsetX: .55, offsetY: .75, radius: 1.25, scale: .75, mobileY: -.05, mobileScale: 1.1 });
+    hero3d = EA3D.createBlob($('.hero__canvas'), { offsetX: .5, radius: 1.25, scale: .62, mobileX: 0, mobileY: -.02, mobileScale: .5 });
+    EA3D.createBlob($('.contact__canvas'), { dark: 1, offsetX: .58, offsetY: .55, radius: 1.25, scale: .42, mobileY: -.02, mobileScale: .6 });
   }
   if (!hero3d) document.documentElement.classList.add('no-webgl');
+  // cabecera y cursor en claro mientras se ve la portada oscura
+  new IntersectionObserver(([en]) => document.body.classList.toggle('on-hero', en.isIntersecting), { rootMargin: '-70px 0px -90% 0px' }).observe($('.hero'));
 
   /* ---------- Sin GSAP: mostrar todo y salir ---------- */
   let lenis = null;
   if (!hasGSAP) {
-    $('.loader').remove();
+    $('.loader') && $('.loader').remove();
     document.body.classList.remove('is-loading');
     $$('.reveal-img').forEach((el) => { el.style.clipPath = 'none'; });
     hero3d && hero3d.setIntro(1);
@@ -165,7 +167,7 @@
       .to('.loader__curtain', { scaleY: 1, duration: .7, ease: 'power4.inOut' }, '<.1')
       .set('.loader', { backgroundColor: 'transparent' })
       .to('.loader__curtain', { scaleY: 0, transformOrigin: 'top', duration: .8, ease: 'power4.inOut' })
-      .add(() => { document.body.classList.remove('is-loading'); $('.loader').remove(); })
+      .add(() => { document.body.classList.remove('is-loading'); $('.loader') && $('.loader').remove(); })
       .to('.hero__title .line > span', { yPercent: 0, duration: 1.3, stagger: .1, ease: 'expo.out' }, '-=.45')
       .to(['.header', '.hero__eyebrow', '.hero__lead', '.hero__ctas', '.hero__scroll'], { autoAlpha: 1, y: 0, duration: 1, stagger: .08, ease: 'power3.out' }, '<.3');
     if (hero3d) {

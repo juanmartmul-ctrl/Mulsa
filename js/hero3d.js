@@ -114,7 +114,7 @@
 
   const FRAG = NOISE + FIELD + /* glsl */`
     uniform float uDark; uniform float uBump;
-    uniform vec3 cDeep; uniform vec3 cBase; uniform vec3 cLight; uniform vec3 cSSS; uniform vec3 cVein;
+    uniform vec3 cDeep; uniform vec3 cBase; uniform vec3 cLight; uniform vec3 cSSS; uniform vec3 cVein; uniform vec3 cRim;
     varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vS;
     void main(){
       vec3 s = normalize(vS);
@@ -147,11 +147,76 @@
       col += cSSS * fres * (.28 + .18 * uDark) * (1.0 - fold * .6); // luz que atraviesa el tejido
       col += vec3(1.0, .95, .93) * spec * .20 * (1.0 - fold);   // brillo húmedo
       col *= 1.0 + .04 * snoise(s * 9.0);                       // variación de tono
-      col *= 1.0 + .18 * uDark;                                 // más luz sobre fondo oscuro
+      col += cRim * pow(fres, 1.5) * .55;                       // borde azul, como en una radiografía
+      col += cSSS * .12;                                        // brillo propio (emisivo)
       gl_FragColor = vec4(col, 1.0);
     }`;
 
   function hex(h) { return new THREE.Color(h); }
+
+  // ---------- Cabeza: se construye una vez a partir de una función de distancia (SDF) ----------
+  function sdEll(px, py, pz, cx, cy, cz, rx, ry, rz) {
+    const x = (px - cx) / rx, y = (py - cy) / ry, z = (pz - cz) / rz;
+    const k0 = Math.hypot(x, y, z);
+    const k1 = Math.hypot(x / rx, y / ry, z / rz);
+    return k1 === 0 ? -Math.min(rx, ry, rz) : k0 * (k0 - 1) / k1;
+  }
+  function smin(a, b, k) { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; }
+  function smax(a, b, k) { return -smin(-a, -b, k); }
+  function headSDF(x, y, z) {
+    let d = sdEll(x, y, z, 0, .12, -.08, 1.13, 1.08, 1.36);          // cráneo
+    d = smin(d, sdEll(x, y, z, 0, -.55, .55, .80, .78, .86), .30);    // cara
+    d = smin(d, sdEll(x, y, z, 0, -1.02, .55, .62, .46, .66), .30);   // mandíbula
+    d = smin(d, sdEll(x, y, z, 0, -1.26, .98, .30, .22, .26), .18);   // barbilla
+    d = smin(d, sdEll(x, y, z, 0, .02, 1.10, .70, .22, .32), .20);    // frente / cejas
+    d = smin(d, sdEll(x, y, z, 0, -.44, 1.34, .13, .30, .26), .10);   // nariz
+    d = smin(d, sdEll(x, y, z, 0, -.93, 1.15, .32, .13, .16), .08);   // labios
+    d = smin(d, sdEll(x, y, z, 1.0, -.35, -.12, .13, .34, .22), .08); // orejas
+    d = smin(d, sdEll(x, y, z, -1.0, -.35, -.12, .13, .34, .22), .08);
+    const neck = Math.max(Math.hypot(x, (z + .2) * 1.1) - .62, Math.max(y - (-.6), -2.9 - y));
+    d = smin(d, neck, .35);                                            // cuello
+    d = smax(d, -sdEll(x, y, z, .38, -.2, 1.12, .16, .12, .12), .08); // cuencas de los ojos
+    d = smax(d, -sdEll(x, y, z, -.38, -.2, 1.12, .16, .12, .12), .08);
+    return d;
+  }
+  function buildHead(seg) {
+    const g = new THREE.SphereGeometry(1, seg, seg);
+    const pos = g.attributes.position;
+    const cy = -.6; // centro de proyección (dentro de la cabeza)
+    for (let i = 0; i < pos.count; i++) {
+      let dx = pos.getX(i), dy = pos.getY(i), dz = pos.getZ(i);
+      const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+      // desde fuera hacia dentro: la primera superficie que encontramos
+      let r = 4.2, prev = headSDF(dx * r, cy + dy * r, dz * r);
+      while (r > .05) {
+        const nr = r - .03, d = headSDF(dx * nr, cy + dy * nr, dz * nr);
+        if (d < 0) { let a = nr, b = r; for (let k = 0; k < 8; k++) { const m = (a + b) / 2; if (headSDF(dx * m, cy + dy * m, dz * m) < 0) a = m; else b = m; } r = (a + b) / 2; break; }
+        r = nr; prev = d;
+      }
+      pos.setXYZ(i, dx * r, cy + dy * r, dz * r);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+  const HEAD_VERT = /* glsl */`
+    varying vec3 vN; varying vec3 vV; varying float vY;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = position.y;
+      gl_Position = projectionMatrix * mv;
+    }`;
+  const HEAD_FRAG = /* glsl */`
+    uniform vec3 cHead; uniform vec3 cEdge; uniform float uTime;
+    varying vec3 vN; varying vec3 vV; varying float vY;
+    void main(){
+      float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
+      float rim = pow(f, 2.6);
+      float a = rim * .95 + .05;
+      a *= smoothstep(-2.85, -1.7, vY);                  // el cuello se desvanece
+      float scan = .9 + .1 * sin(vY * 60.0 - uTime * 2.0); // líneas de escáner muy sutiles
+      vec3 col = mix(cHead, cEdge, rim) * scan;
+      gl_FragColor = vec4(col * a, a);
+    }`;
 
   function createBlob(canvas, opts) {
     opts = Object.assign({ radius: 1.35, dark: 0, offsetX: .55, offsetY: .05, mobileX: 0, scale: 1, mobileY: 1.25, mobileScale: .62, particles: true }, opts);
@@ -166,11 +231,12 @@
 
     const shared = {
       uTime: { value: 0 }, uDark: { value: opts.dark }, uBreath: { value: 1 }, uBump: { value: .95 },
-      cDeep: { value: hex(opts.dark ? '#6A2B33' : '#8A3C43') },
-      cBase: { value: hex('#E2A7A2') },
-      cLight: { value: hex('#F6D7D1') },
-      cSSS: { value: hex('#E37C80') },
-      cVein: { value: hex('#B5474F') }
+      cDeep: { value: hex('#4A0F08') },
+      cBase: { value: hex('#D9622F') },
+      cLight: { value: hex('#FFC489') },
+      cSSS: { value: hex('#FF6A2B') },
+      cVein: { value: hex('#7A1608') },
+      cRim: { value: hex('#5FB4FF') }
     };
     const mkMat = (part) => new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG,
@@ -186,8 +252,23 @@
     const stem = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 40), mkMat(2));
     stem.position.set(0, -.66, -.30);
     stem.rotation.x = -.22;
-    brain.add(cerebrum, cerebellum, stem);
+    // el cerebro va un poco más pequeño y retrasado para quedar dentro del cráneo
+    const inner = new THREE.Group();
+    inner.add(cerebrum, cerebellum, stem);
+    inner.scale.setScalar(.84);
+    inner.position.set(0, .08, -.14);
+    brain.add(inner);
+    // cabeza transparente alrededor del cerebro
+    const headMat = new THREE.ShaderMaterial({
+      vertexShader: HEAD_VERT, fragmentShader: HEAD_FRAG, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      uniforms: { uTime: shared.uTime, cHead: { value: hex('#1E6FD9') }, cEdge: { value: hex('#9FD8FF') } }
+    });
+    const head = new THREE.Mesh(buildHead(window.innerWidth < 700 ? 110 : 150), headMat);
+    head.renderOrder = 2;
+    brain.add(head);
     brain.scale.setScalar(opts.radius);
+    brain.position.y = .75 * opts.radius;   // centra el conjunto cabeza + cuello
 
     const pivot = new THREE.Group();
     pivot.add(brain);
@@ -198,7 +279,7 @@
     let points;
     if (opts.particles) {
       const N = 220, pos = new Float32Array(N * 3), cols = new Float32Array(N * 3);
-      const pal = [hex('#E8A3A3'), hex('#14A49C'), hex('#F3C9C4')];
+      const pal = [hex('#5FB4FF'), hex('#9FD8FF'), hex('#FF9A5C')];
       for (let i = 0; i < N; i++) {
         const r = 1.9 + Math.random() * 2.2, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
         pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
@@ -244,8 +325,8 @@
       state.my += (state.ty - state.my) * .045;
       shared.uTime.value = t;
       // vista de perfil (frente hacia el texto), con balanceo suave
-      pivot.rotation.y = -1.35 + Math.sin(t * .25) * .22 + state.mx * .5 + state.scroll * 1.4;
-      pivot.rotation.x = .16 - state.my * .2 + state.scroll * .25;
+      pivot.rotation.y = 1.42 + Math.sin(t * .25) * .2 + state.mx * .45 + state.scroll * 1.2;
+      pivot.rotation.x = .04 - state.my * .15 + state.scroll * .2;
       pivot.rotation.z = Math.sin(t * .3) * .03;
       if (points) { points.rotation.y = -t * .03 + state.mx * .2; points.rotation.x = state.my * .1; }
       const s = (canvas.clientWidth < 760 ? opts.mobileScale : opts.scale) * (.6 + .4 * state.intro) * (1 - state.scroll * .2);

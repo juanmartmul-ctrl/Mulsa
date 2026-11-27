@@ -3,7 +3,7 @@
 Rediseño de la web de **Espacio Actúa** (centro de psicología y nutrición en Zaragoza): página única, rápida y con efectos 3D.
 
 ## Qué incluye
-- Portada con un cerebro humano en 3D generado en tiempo real (Three.js + shaders), en tono rosado realista y vista de perfil (pliegues calculados por píxel, sombra en los surcos, vasos finos, cisura lateral, surco central, cerebelo y tronco), que gira con el ratón y el scroll.
+- Portada azul oscura estilo radiografía: cabeza humana transparente en 3D (azul) con el cerebro brillando en naranja por dentro, generada en tiempo real con Three.js. Gira con el ratón y el scroll.
 - Scroll suave (Lenis) y animaciones con GSAP + ScrollTrigger: texto que se revela palabra a palabra, imagen que se abre, servicios en scroll horizontal con giro 3D, cartas apiladas, contadores, parallax.
 - Cursor personalizado, botones magnéticos y tarjetas con inclinación 3D (solo escritorio).
 - Fichas del equipo con biografía completa en ventana modal.
