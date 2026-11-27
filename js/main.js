@@ -55,11 +55,12 @@
     $('h3', dialog).textContent = d.name;
     $('.bio__body', dialog).innerHTML = d.body.map((p) => `<p>${p}</p>`).join('');
     dialog.showModal();
+    document.body.classList.add('dialog-open');
     lenis && lenis.stop();
   }));
   $('.bio__close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => lenis && lenis.start());
+  dialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); lenis && lenis.start(); });
   $('.bio__cta').addEventListener('click', () => { dialog.close(); window.EA_selectPro && window.EA_selectPro(dialog.dataset.member); });
 
   /* ---------- Formulario → email preparado ---------- */

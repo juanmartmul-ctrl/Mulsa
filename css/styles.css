@@ -115,8 +115,14 @@ body::after {
 .cursor.is-hover .cursor__dot { opacity: 0; }
 @media (hover: hover) and (pointer: fine) {
   .cursor { display: block; }
-  body, a, button, summary { cursor: none; }
-  input, textarea, select { cursor: text; }
+  /* La flecha normal del ratón se ve siempre; el círculo solo la acompaña */
+  a, button, summary, label, .t-row { cursor: pointer; }
+  input, textarea { cursor: text; }
+  select { cursor: pointer; }
+  .cursor__dot { display: none; }
+  /* el círculo invierte el color de lo que tiene debajo: se ve sobre fondo claro y oscuro */
+  .cursor:not(.is-hover) .cursor__ring { border-color: #fff; mix-blend-mode: difference; }
+  body.dialog-open .cursor { display: none; }
 }
 
 /* ---------- Header ---------- */
@@ -253,7 +259,11 @@ body::after {
 .bio__text { padding: 48px; overflow: auto; max-height: calc(100svh - 40px); }
 .bio__text h3 { font-family: var(--serif); font-weight: 350; font-size: 44px; line-height: 1; margin: 0 0 20px; }
 .bio__body p { color: var(--ink-2); font-size: 16px; }
-.bio__close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 24px; line-height: 1; }
+.bio__close { position: absolute; top: 16px; right: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: background .3s, transform .3s var(--ease); }
+.bio__close:hover { background: var(--teal); transform: scale(1.05); }
+.bio__close span { font-size: 22px; font-weight: 400; }
+.bio, .bio * { cursor: auto; }
+.bio a, .bio button { cursor: pointer; }
 .bio__cta { margin-top: 12px; }
 
 /* ---------- Parallax ---------- */
