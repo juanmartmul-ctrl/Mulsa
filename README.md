@@ -35,7 +35,7 @@ assets/img/    logo y fotos (de la web actual)
 - Enlaces a aviso legal, privacidad y cookies.
 
 ## Reseñas
-La sección «Reseñas» muestra la nota de Google (4,7 con 13 reseñas, a 27/11/2026) y dos botones: «Leer las reseñas» abre la ficha de Google del centro y «Dejar una reseña» abre directamente el formulario de Google (https://bit.ly/3VKFKID). La nota está escrita a mano: si cambia, se actualiza en `index.html` (busca `data-rating` y `data-count`). El mapa de «Dónde estamos» sí muestra siempre la nota actual de Google.
+La sección «Lee nuestras reseñas» muestra la nota de Google (4,7) en una tarjeta que lleva a la ficha de Google Maps, donde se ven todas las reseñas y el total. El botón «Dejar una reseña» abre el formulario de Google (https://bit.ly/3VKFKID). La nota está escrita a mano en `index.html` (busca `reviews__num`). El mapa de «Dónde estamos» sí muestra siempre la nota actual de Google.
 
 ## Mapa
 La sección «Dónde estamos» incrusta la ficha de Google Maps del centro (C/ Clara Campoamor, 28, entrada por María Echarri, frente al portal 22) y tiene un botón «Cómo llegar».

@@ -295,7 +295,17 @@ body::after {
 .reviews__head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px 6vw; align-items: end; padding: 0 var(--gutter); }
 .reviews__score { display: flex; align-items: center; gap: 20px; }
 .reviews__num { font-family: var(--serif); font-weight: 300; font-size: clamp(80px, 9vw, 140px); line-height: .9; letter-spacing: -.04em; }
-.reviews__score p { margin: 6px 0 0; color: var(--ink-2); font-weight: 500; }
+.reviews__head .lead { margin: 0; }
+.reviews__card {
+  padding: clamp(24px, 3vw, 40px); border-radius: var(--radius); background: var(--white);
+  box-shadow: 0 30px 60px -36px rgba(14,43,42,.35); transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.reviews__card:hover { transform: translateY(-6px); box-shadow: 0 40px 80px -36px rgba(14,43,42,.45); }
+.reviews__meta { display: flex; flex-direction: column; gap: 8px; }
+.reviews__label { color: var(--ink-2); font-weight: 500; }
+.reviews__go { font-weight: 700; color: var(--teal-deep); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; align-self: flex-start; }
+.reviews__go i { font-style: normal; display: inline-block; transition: transform .5s var(--ease); }
+.reviews__card:hover .reviews__go i { transform: translateX(5px); }
 .stars { --r: 5; display: inline-block; letter-spacing: 2px; font-size: 18px; line-height: 1;
   background: linear-gradient(90deg, var(--yellow) calc(var(--r) / 5 * 100%), rgba(14,43,42,.18) 0);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
