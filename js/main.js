@@ -181,6 +181,7 @@
   up(['.ac__big', '.ac__col', '.ac__img'], '.ac__grid');
   up('.about__side', '.about__side');
   up(['.contact__data', '.form'], '.contact__cols');
+  up(['.where__info', '.where__map'], '.where__grid');
   gsap.from('.contact__title', { yPercent: 25, autoAlpha: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.contact', start: 'top 70%' } });
 
   /* ---------- Parallax de fotos ---------- */
