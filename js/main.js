@@ -56,11 +56,17 @@
     $('.bio__body', dialog).innerHTML = d.body.map((p) => `<p>${p}</p>`).join('');
     dialog.showModal();
     document.body.classList.add('dialog-open');
+    // la ficha se pinta por encima de todo: el puntero se mete dentro para seguir viéndose
+    const cur = $('.cursor'); if (cur) dialog.appendChild(cur);
     lenis && lenis.stop();
   }));
   $('.bio__close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); lenis && lenis.start(); });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('dialog-open');
+    const cur = $('.cursor'); if (cur) document.body.appendChild(cur);
+    lenis && lenis.start();
+  });
   $('.bio__cta').addEventListener('click', () => { dialog.close(); window.EA_selectPro && window.EA_selectPro(dialog.dataset.member); });
 
   /* ---------- Formulario → email preparado ---------- */
