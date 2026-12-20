@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustración: preparar la primera consulta">
+<defs><radialGradient id="g" cx="70%" cy="20%" r="90%"><stop offset="0" stop-color="#1d3a66"/><stop offset=".6" stop-color="#0d1c33"/><stop offset="1" stop-color="#050b16"/></radialGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d29b"/><stop offset=".5" stop-color="#c9a961"/><stop offset="1" stop-color="#9c7a35"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<g stroke="#fff" stroke-opacity=".06"><path d="M0 125h800M0 250h800M0 375h800M200 0v500M400 0v500M600 0v500"/></g>
+<circle cx="400" cy="250" r="150" fill="none" stroke="#c9a961" stroke-opacity=".25"/>
+<circle cx="400" cy="250" r="190" fill="none" stroke="#c9a961" stroke-opacity=".1"/>
+<g transform="translate(400 250)" fill="none" stroke="url(#a)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-60" y="-80" width="120" height="160" rx="6"/><path d="M-35 -40h70M-35 -10h70M-35 20h45"/><path d="M-20 -95h40v25h-40z"/></g>
+</svg>

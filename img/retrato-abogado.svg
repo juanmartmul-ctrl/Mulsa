@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Espacio reservado para la fotografía profesional del abogado">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#1d3a66"/>
+      <stop offset=".6" stop-color="#0d1c33"/>
+      <stop offset="1" stop-color="#050b16"/>
+    </radialGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14284a"/>
+      <stop offset="1" stop-color="#060d1a"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a4f72"/>
+      <stop offset="1" stop-color="#1c2d4b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d29b"/>
+      <stop offset=".5" stop-color="#c9a961"/>
+      <stop offset="1" stop-color="#9c7a35"/>
+    </linearGradient>
+    <radialGradient id="rim" cx="50%" cy="35%" r="50%">
+      <stop offset="0" stop-color="#c9a961" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#c9a961" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="380" r="330" fill="url(#rim)"/>
+  <g opacity=".08" stroke="#fff">
+    <path d="M0 200h800M0 400h800M0 600h800M0 800h800M200 0v1000M400 0v1000M600 0v1000"/>
+  </g>
+  <!-- cuello y cabeza -->
+  <path d="M352 470h96v80c0 20-96 20-96 0z" fill="url(#skin)"/>
+  <ellipse cx="400" cy="370" rx="108" ry="130" fill="url(#skin)"/>
+  <path d="M292 352c0-90 50-140 110-140s108 46 108 132c-14-44-50-70-108-72-60-2-96 30-110 80z" fill="#0a1426"/>
+  <!-- traje -->
+  <path d="M110 1000c10-250 90-380 220-430l70 120 70-120c130 50 210 180 220 430z" fill="url(#suit)"/>
+  <!-- camisa -->
+  <path d="M330 570l70 120 70-120-20-28-50 40-50-40z" fill="#e9edf3"/>
+  <!-- corbata -->
+  <path d="M388 610h24l14 70-26 140-26-140z" fill="url(#gold)"/>
+  <path d="M386 590h28l-4 24h-20z" fill="#b8954d"/>
+  <!-- solapas -->
+  <path d="M330 570l-40 40 60 110 50-30z" fill="#0b1830"/>
+  <path d="M470 570l40 40-60 110-50-30z" fill="#0b1830"/>
+  <path d="M290 610l60 110M510 610l-60 110" stroke="#c9a961" stroke-opacity=".35" stroke-width="2"/>
+  <!-- leyenda -->
+  <g font-family="Georgia, serif" text-anchor="middle">
+    <text x="400" y="925" fill="#e3cb8f" font-size="24" letter-spacing="6">FOTOGRAFÍA PROFESIONAL</text>
+    <text x="400" y="960" fill="#ffffff" fill-opacity=".55" font-size="18" font-family="Arial, sans-serif" letter-spacing="2">Sustituir por img/retrato-abogado.jpg</text>
+  </g>
+</svg>
