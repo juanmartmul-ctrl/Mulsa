@@ -40,7 +40,7 @@ Use «Buscar y reemplazar en archivos» de su editor (VS Code: `Ctrl/Cmd + Shift
 
 | Texto provisional | Sustituir por |
 |---|---|
-| `Nombre Apellidos` | Nombre completo del abogado |
+| `Carlos Martínez` | Nombre ya personalizado (añada el segundo apellido si lo desea) |
 | `Ciudad` | Localidad del despacho (clave para el SEO local) |
 | `Provincia` | Provincia |
 | `tudominio.es` | Dominio real |
